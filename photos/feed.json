@@ -1,0 +1,459 @@
+{
+ "note": "Pexels photos; handles and captions invented. standin: set to a fictional generated face file.",
+ "feed": [
+  {
+   "name": "Omar & Ben",
+   "handle": "omar.ben",
+   "file": "feed/p27.jpg",
+   "ratio": 0.8,
+   "time": "1h",
+   "text": "We made it to the weekend. #bros",
+   "likes": 202,
+   "comments": 6
+  },
+  {
+   "name": "Huda & Salma",
+   "handle": "huda.salma",
+   "file": "feed/p37.jpg",
+   "ratio": 0.8,
+   "time": "2h",
+   "text": "Sunset by the trees. Arms wide open. #outdoors",
+   "likes": 292,
+   "comments": 4
+  },
+  {
+   "name": "Pico",
+   "handle": "pico.chihuahua",
+   "file": "feed/p16.jpg",
+   "ratio": 1.5,
+   "time": "3h",
+   "text": "Tiny dog, huge attitude. #chihuahua",
+   "likes": 300,
+   "comments": 3
+  },
+  {
+   "name": "Cole Ramsey",
+   "handle": "cole.r",
+   "file": "feed/p17.jpg",
+   "ratio": 1.5,
+   "time": "4h",
+   "text": "Walk-up song is a banger. #baseball",
+   "likes": 328,
+   "comments": 13
+  },
+  {
+   "name": "Waffles Dachshund",
+   "handle": "waffles.the.dach",
+   "file": "feed/p11.jpg",
+   "ratio": 0.8,
+   "time": "5h",
+   "text": "Fall leaves, serious face. #dogsofphotobook",
+   "likes": 266,
+   "comments": 34
+  },
+  {
+   "name": "Holiday Nook",
+   "handle": "holiday.nook",
+   "file": "feed/p49.jpg",
+   "ratio": 1.5,
+   "time": "6h",
+   "text": "Wrapped early for once. #cozy",
+   "likes": 230,
+   "comments": 20
+  },
+  {
+   "name": "Hannah Lindqvist",
+   "handle": "hannahl",
+   "file": "feed/p12.jpg",
+   "ratio": 1.5,
+   "time": "7h",
+   "text": "Theme park day with no lines. Almost. #weekendtrip",
+   "likes": 250,
+   "comments": 37
+  },
+  {
+   "name": "Nico Alvarez",
+   "handle": "nico.trails",
+   "file": "feed/p18.jpg",
+   "ratio": 0.8,
+   "time": "8h",
+   "text": "Red rock canyon, quiet morning. #hiking",
+   "likes": 244,
+   "comments": 23
+  },
+  {
+   "name": "Tess & Dara",
+   "handle": "tess.dara",
+   "file": "feed/p30.jpg",
+   "ratio": 0.8,
+   "time": "9h",
+   "text": "Train station, backpacks, no plan. #travel",
+   "likes": 165,
+   "comments": 15
+  },
+  {
+   "name": "Desert Basecamp",
+   "handle": "desert.basecamp",
+   "file": "feed/p48.jpg",
+   "ratio": 0.8,
+   "time": "Sponsored",
+   "text": "Roof tent, campfire, stars. Setup takes ten minutes.",
+   "likes": 418,
+   "comments": 11,
+   "sponsored": true
+  },
+  {
+   "name": "Poddar Hall",
+   "handle": "poddar.hall",
+   "file": "feed/p43.jpg",
+   "ratio": 0.8,
+   "time": "11h",
+   "text": "Orientation week, new faces. #campuslife",
+   "likes": 369,
+   "comments": 15
+  },
+  {
+   "name": "Grad Walk",
+   "handle": "grad.walk",
+   "file": "feed/p45.jpg",
+   "ratio": 1.0,
+   "time": "12h",
+   "text": "Caps, gowns, crosswalks. #graduation",
+   "likes": 53,
+   "comments": 36
+  },
+  {
+   "name": "Rooftop Crew",
+   "handle": "rooftop.crew",
+   "file": "feed/p32.jpg",
+   "ratio": 0.8,
+   "time": "13h",
+   "text": "Bench talk. Best part of the day. #friends",
+   "likes": 165,
+   "comments": 33
+  },
+  {
+   "name": "Adaeze Obi",
+   "handle": "adaeze.o",
+   "file": "feed/p09.jpg",
+   "ratio": 1.5,
+   "time": "14h",
+   "text": "Plants and good news. #happyplace",
+   "likes": 265,
+   "comments": 21
+  },
+  {
+   "name": "Dale Whitfield",
+   "handle": "dale.grows",
+   "file": "feed/p01.jpg",
+   "ratio": 1.39,
+   "time": "16h",
+   "text": "Corn is taller than me this year. Not complaining. #farmlife",
+   "likes": 385,
+   "comments": 28
+  },
+  {
+   "name": "Imran & Sahil",
+   "handle": "imran.sahil",
+   "file": "feed/p50.jpg",
+   "ratio": 1.33,
+   "time": "18h",
+   "text": "Old friends, same jokes. #bestie",
+   "likes": 159,
+   "comments": 38
+  },
+  {
+   "name": "Jamal Reed",
+   "handle": "jamal.reed",
+   "file": "feed/p24.jpg",
+   "ratio": 1.5,
+   "time": "20h",
+   "text": "New bandana, same me. #portrait",
+   "likes": 49,
+   "comments": 7
+  },
+  {
+   "name": "Rasoi Table",
+   "handle": "rasoi.table",
+   "file": "feed/p13.jpg",
+   "ratio": 1.5,
+   "time": "1d",
+   "text": "Chana and tofu masala, nothing fancy. #homecooking",
+   "likes": 274,
+   "comments": 26
+  },
+  {
+   "name": "Vera Castillo",
+   "handle": "vera.c",
+   "file": "feed/p42.jpg",
+   "ratio": 1.5,
+   "time": "1d",
+   "text": "Wide leg everything. #streetstyle",
+   "likes": 96,
+   "comments": 21
+  },
+  {
+   "name": "Studio Seven",
+   "handle": "studio.seven",
+   "file": "feed/p28.jpg",
+   "ratio": 0.8,
+   "time": "2d",
+   "text": "Team offsite chaos. #teamwork",
+   "likes": 89,
+   "comments": 31
+  },
+  {
+   "name": "Crumb Cafe",
+   "handle": "crumb.cafe",
+   "file": "feed/p33.jpg",
+   "ratio": 1.5,
+   "time": "Sponsored",
+   "text": "Honey waffle sandwich, back for the season.",
+   "likes": 227,
+   "comments": 2,
+   "sponsored": true
+  },
+  {
+   "name": "Wedding Hour",
+   "handle": "weddinghour",
+   "file": "feed/p41.jpg",
+   "ratio": 0.8,
+   "time": "2h",
+   "text": "Walking in to the biggest cheer. #wedding",
+   "likes": 354,
+   "comments": 4
+  },
+  {
+   "name": "Brooke Tan",
+   "handle": "brooketan",
+   "file": "feed/p22.jpg",
+   "ratio": 1.5,
+   "time": "3h",
+   "text": "Spa day with my favorite person. Cheers. #selfcare",
+   "likes": 403,
+   "comments": 35
+  },
+  {
+   "name": "Imani & Rosa",
+   "handle": "imani.rosa",
+   "file": "feed/p02.jpg",
+   "ratio": 1.5,
+   "time": "4h",
+   "text": "Hike done, snacks earned. #bestfriends",
+   "likes": 305,
+   "comments": 20
+  },
+  {
+   "name": "Rin Park",
+   "handle": "rin.park",
+   "file": "feed/p35.jpg",
+   "ratio": 1.33,
+   "time": "5h",
+   "text": "Door color of the week. #ootd",
+   "likes": 186,
+   "comments": 22
+  },
+  {
+   "name": "Sena & Mira",
+   "handle": "sena.mira",
+   "file": "feed/p19.jpg",
+   "ratio": 1.5,
+   "time": "6h",
+   "text": "Laughing at nothing again. #sisters",
+   "likes": 316,
+   "comments": 31
+  },
+  {
+   "name": "Lena & Ayo",
+   "handle": "lena.ayo",
+   "file": "feed/p34.jpg",
+   "ratio": 0.8,
+   "time": "7h",
+   "text": "Cold morning, warm coats. #winterwalk",
+   "likes": 308,
+   "comments": 29
+  },
+  {
+   "name": "Kofi Mensah",
+   "handle": "kofi.m",
+   "file": "feed/p08.jpg",
+   "ratio": 1.5,
+   "time": "8h",
+   "text": "Whole stadium on its feet. #basketball",
+   "likes": 47,
+   "comments": 5
+  },
+  {
+   "name": "Kai & Bea",
+   "handle": "kai.bea",
+   "file": "feed/p44.jpg",
+   "ratio": 0.8,
+   "time": "9h",
+   "text": "Coast road, good company. #roadtrip",
+   "likes": 150,
+   "comments": 30
+  },
+  {
+   "name": "Club Atletico Sur",
+   "handle": "atletico.sur",
+   "file": "feed/p36.jpg",
+   "ratio": 1.25,
+   "time": "10h",
+   "text": "Second half energy. #soccer",
+   "likes": 368,
+   "comments": 4
+  },
+  {
+   "name": "Ravi & Claire",
+   "handle": "ravi.claire",
+   "file": "feed/p39.jpg",
+   "ratio": 1.5,
+   "time": "11h",
+   "text": "Selfie, then another selfie. #dayout",
+   "likes": 43,
+   "comments": 19
+  },
+  {
+   "name": "Jules Ortega",
+   "handle": "julesortega",
+   "file": "feed/p06.jpg",
+   "ratio": 1.5,
+   "time": "12h",
+   "text": "Birthday weekend was a lot. In the best way. #nightout",
+   "likes": 343,
+   "comments": 36
+  },
+  {
+   "name": "Takoyaki Hana",
+   "handle": "takoyaki.hana",
+   "file": "feed/p03.jpg",
+   "ratio": 1.5,
+   "time": "Sponsored",
+   "text": "Fresh off the griddle. Come hungry. #streetfood",
+   "likes": 360,
+   "comments": 28,
+   "sponsored": true
+  },
+  {
+   "name": "Mateo & Lucia",
+   "handle": "mateo.lucia",
+   "file": "feed/p14.jpg",
+   "ratio": 1.5,
+   "time": "14h",
+   "text": "Big news in our little family. #expecting",
+   "likes": 157,
+   "comments": 24
+  },
+  {
+   "name": "Tamika Joseph",
+   "handle": "tamika.j",
+   "file": "feed/p38.jpg",
+   "ratio": 1.5,
+   "time": "16h",
+   "text": "Package day. No spoilers. #unboxing",
+   "likes": 466,
+   "comments": 22
+  },
+  {
+   "name": "Dung Nguyen",
+   "handle": "dung.shoots",
+   "file": "feed/p46.jpg",
+   "ratio": 1.5,
+   "time": "18h",
+   "text": "Photo walk this morning. #photography",
+   "likes": 23,
+   "comments": 29
+  },
+  {
+   "name": "Jonah Wells",
+   "handle": "jonahwells",
+   "file": "feed/p29.jpg",
+   "ratio": 1.5,
+   "time": "20h",
+   "text": "Hillside afternoon. Peace sign mandatory. #goldenhour",
+   "likes": 193,
+   "comments": 10
+  },
+  {
+   "name": "Marcus Bell",
+   "handle": "marcus.b24",
+   "file": "feed/p07.jpg",
+   "ratio": 1.5,
+   "time": "1d",
+   "text": "Friday night lights. #gameday",
+   "likes": 324,
+   "comments": 7
+  },
+  {
+   "name": "Saffron Boutique",
+   "handle": "saffron.boutique",
+   "file": "feed/p40.jpg",
+   "ratio": 1.33,
+   "time": "Sponsored",
+   "text": "New festive kurtas just landed.",
+   "likes": 264,
+   "comments": 3,
+   "sponsored": true
+  },
+  {
+   "name": "Mochi the Cat",
+   "handle": "mochi.thecat",
+   "file": "feed/p05.jpg",
+   "ratio": 1.33,
+   "time": "2d",
+   "text": "She has opinions about Mondays. #catsofphotobook",
+   "likes": 123,
+   "comments": 18
+  },
+  {
+   "name": "Elena Moss",
+   "handle": "elena.moss",
+   "file": "feed/p04.jpg",
+   "ratio": 1.5,
+   "time": "1h",
+   "text": "Spring is doing its thing. #flowers",
+   "likes": 78,
+   "comments": 15
+  },
+  {
+   "name": "Pinewood Trail Club",
+   "handle": "pinewood.trail",
+   "file": "feed/p47.jpg",
+   "ratio": 1.48,
+   "time": "2h",
+   "text": "Sunday group hike. #trails",
+   "likes": 215,
+   "comments": 25
+  },
+  {
+   "name": "Nia Brooks",
+   "handle": "nia.brooks",
+   "file": "feed/p31.jpg",
+   "ratio": 0.8,
+   "time": "3h",
+   "text": "This one makes me laugh the hardest. #squad",
+   "likes": 458,
+   "comments": 31
+  },
+  {
+   "name": "Sam & Leila",
+   "handle": "samandleila",
+   "file": "feed/p10.jpg",
+   "ratio": 1.5,
+   "time": "4h",
+   "text": "Boxes everywhere. New place, new us. #movingday",
+   "likes": 53,
+   "comments": 10
+  },
+  {
+   "name": "Anika Rao",
+   "handle": "anika.rao",
+   "file": "feed/p25.jpg",
+   "ratio": 1.5,
+   "time": "5h",
+   "text": "Met up with the whole crew by the water. #friends",
+   "likes": 241,
+   "comments": 25
+  }
+ ]
+}
