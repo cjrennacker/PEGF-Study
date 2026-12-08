@@ -1,0 +1,12 @@
+const {chromium}=require('/home/claude/.npm-global/lib/node_modules/playwright');
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:390,height:844}});
+await p.goto('http://localhost:8801/test/live.html?PROLIFIC_PID=abc123');
+for(const k of ['a','b','c'])await p.check(`[data-set="consent.${k}"]`);await p.click('#go');
+await p.waitForSelector('[data-act="pre-go"]');
+for(const k of ['gen','deep','edit','mod'])await p.check(`input[name="pre.${k}"][value="3"]`);
+await p.check('[data-enc="self_victim"]');await p.check('input[name="pre.legal"][value="3"]');await p.click('#go');
+await p.waitForTimeout(1500);console.log('screen',await p.evaluate(()=>window.__PB.P.screen));
+const d=await (await fetch('http://localhost:8802/dump')).json();
+console.log('assigns',d.assigns,'posts',d.posts.map(x=>x.type+':'+(x.row?x.row.status+'/'+x.row.cell:x.rows.length)).join(' | '));
+console.log('has image data',JSON.stringify(d).includes('data:image'),'pid',d.posts[0].row?d.posts[0].row.pid:d.posts[0].rows[0].pid);
+await b.close()})();

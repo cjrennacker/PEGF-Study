@@ -1,0 +1,1184 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="robots" content="noindex,nofollow"><title>Photobook study</title><style>:root{
+  --bg:#FFFFFF; --bg2:#F5F5F7; --ink:#0B0B0F; --mut:#6E6E78; --line:#ECECF0; --blue:#1769E0;
+  --pill:#0B0B0F; --pill-ink:#FFFFFF; --chip:rgba(10,10,14,.62); --lav:#EFE7FB; --sky:#E2EFFC; --peach:#FDEADB;
+  --danger:#D92B3A; --ok:#1F9D55; --sheet-shadow:0 -8px 30px rgba(10,10,20,.18); --card-shadow:0 1px 2px rgba(10,10,20,.06);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0B0B0F; --bg2:#17171C; --ink:#F3F3F6; --mut:#9A9AA6; --line:#26262D; --blue:#6AA6FF;
+  --pill:#F3F3F6; --pill-ink:#0B0B0F; --chip:rgba(0,0,0,.66); --lav:#2A2140; --sky:#18283A; --peach:#3A2A1C;
+  --danger:#FF7A85; --ok:#4CC380; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B0B0F; --bg2:#17171C; --ink:#F3F3F6; --mut:#9A9AA6; --line:#26262D; --blue:#6AA6FF;
+  --pill:#F3F3F6; --pill-ink:#0B0B0F; --chip:rgba(0,0,0,.66); --lav:#2A2140; --sky:#18283A; --peach:#3A2A1C;
+  --danger:#FF7A85; --ok:#4CC380; color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg2);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+h1{font-size:26px;font-weight:700;letter-spacing:-.02em} h2{font-size:20px;font-weight:700;letter-spacing:-.01em} h3{font-size:16px;font-weight:650}
+p{margin:0}
+.mut{color:var(--mut)} .sm{font-size:13px} .xs{font-size:12px}
+svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.ic.fill{fill:currentColor;stroke:currentColor}
+
+/* ===== study pages (before and after the app) ===== */
+.page{max-width:640px;margin-inline:auto;padding:28px 18px 56px;display:flex;flex-direction:column;gap:18px;background:var(--bg);min-height:100vh;min-height:100dvh}
+@media(min-width:700px){.page{margin-block:24px;min-height:0;border-radius:16px;box-shadow:0 1px 3px rgba(10,10,20,.08)}}
+.page .top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut)}
+.kick{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.card-s{background:var(--bg2);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.btn{background:var(--pill);color:var(--pill-ink);border-radius:999px;padding:12px 22px;font-weight:650;display:inline-flex;justify-content:center;align-items:center;gap:8px;text-decoration:none}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.sm{padding:8px 14px;font-size:13px}
+.btn.full{width:100%}
+.lnk{color:var(--blue);font-weight:600;text-decoration:none}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer}
+.opt input{margin-top:3px;width:18px;height:18px;accent-color:var(--pill);flex:none}
+.opt:has(input:checked){box-shadow:inset 0 0 0 2px var(--ink)}
+.fld{display:flex;flex-direction:column;gap:8px;border:0;padding:0;margin:0;min-width:0}
+.fld legend,.fld>b,.fld>label{font-weight:650;padding:0}
+.fld select,.fld input[type=text],.fld input[type=number],.fld textarea{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);width:100%}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.scale.s7{grid-template-columns:repeat(7,1fr)}
+.scale label{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--mut);text-align:center;border-radius:10px;padding:10px 2px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;line-height:1.2}
+.scale input{accent-color:var(--pill);margin:0}
+.scale label:has(input:checked){box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
+.grid-q{display:flex;flex-direction:column;gap:12px}
+.mrow{display:grid;grid-template-columns:1fr;gap:6px;padding:10px 0;border-top:1px solid var(--line)}
+.mrow:first-child{border-top:0}
+.mrow .scale label{padding:8px 2px}
+.note{background:var(--peach);border-radius:12px;padding:10px 12px;font-size:13px}
+.cam{width:100%;max-width:320px;aspect-ratio:4/5;border-radius:16px;background:var(--bg2);overflow:hidden;position:relative;margin-inline:auto}
+.cam video,.cam img{width:100%;height:100%;object-fit:cover}
+.cam video{transform:scaleX(-1)}
+.cam .guide{position:absolute;left:22%;right:22%;top:14%;bottom:26%;border:2px dashed rgba(255,255,255,.9);border-radius:50%;pointer-events:none}
+.av{border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:#fff;overflow:hidden;background-size:cover;background-position:center}
+.meter{height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ink);transition:width .25s}
+.meter.bad i{background:var(--danger)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.tog{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.tog:first-of-type{border-top:0}
+.tog input{width:20px;height:20px;margin-top:2px;accent-color:var(--pill);flex:none}
+ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px}
+.log{font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;width:100%;min-height:140px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink)}
+.prevnote{background:var(--peach);border-radius:10px;padding:8px 12px;font-size:12px}
+.leave{font-size:11px;color:var(--mut);text-decoration:underline;padding:6px 8px}
+
+/* ===== Photobook app ===== */
+.stage{min-height:100vh;min-height:100dvh;display:flex;justify-content:center;background:var(--bg2)}
+.app{position:relative;width:100%;max-width:440px;min-height:100vh;min-height:100dvh;background:var(--bg);display:flex;flex-direction:column;overflow-x:clip}
+@media(min-width:700px){.stage{padding:20px 0}.app{min-height:calc(100vh - 40px);min-height:calc(100dvh - 40px);border-radius:22px;box-shadow:0 10px 40px rgba(10,10,20,.16);overflow:hidden}}
+.hdr{position:sticky;top:0;z-index:10;background:var(--bg);padding:max(10px,env(safe-area-inset-top)) 14px 0}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;letter-spacing:-.03em}
+.logo{width:30px;height:30px;border-radius:9px;background:var(--ink);color:var(--bg);display:inline-flex;align-items:center;justify-content:center;position:relative}
+.logo b{font-size:19px;font-weight:800;line-height:1}
+.logo svg{position:absolute;top:-4px;right:-5px;width:12px;height:12px;fill:var(--ink);stroke:var(--bg);stroke-width:1.5}
+.tabs{display:flex;justify-content:space-between;align-items:flex-end;padding:8px 6px 0;border-bottom:1px solid var(--line)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 8px;color:var(--mut);position:relative;font-size:10px;font-weight:600;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab.on{color:var(--ink);border-color:var(--ink)}
+.tab .dot{position:absolute;top:2px;left:calc(50% + 6px);min-width:16px;height:16px;border-radius:8px;background:var(--danger);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.tab .studio-i{width:26px;height:24px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;letter-spacing:-.05em;position:relative}
+.tab .studio-i i{font-style:normal;font-size:9px;position:absolute;top:-1px;right:-3px}
+.body{flex:1;padding:12px 10px 70px}
+.cols{display:flex;gap:10px;align-items:flex-start}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.pc{background:var(--bg);border-radius:14px;box-shadow:0 0 0 1px var(--line);overflow:hidden;position:relative}
+.pc-h{display:flex;align-items:center;gap:6px;padding:8px 8px 6px}
+.pc-h .who{flex:1;min-width:0;line-height:1.15}
+.pc-h .who b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-h .who span{font-size:10.5px;color:var(--mut)}
+.dots{padding:4px;color:var(--mut);border-radius:8px}
+.media{position:relative;background:var(--bg2);display:block;width:100%;cursor:pointer}
+.media img,.media svg,.media canvas{display:block;width:100%;height:100%;object-fit:cover}
+.chip{position:absolute;left:6px;bottom:6px;background:var(--chip);color:#fff;border-radius:8px;padding:3px 7px;font-size:10px;line-height:1.25;max-width:calc(100% - 12px);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.spons{font-size:10px;color:var(--mut);font-weight:600}
+.cap{padding:8px 8px 4px;font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+.cap.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tag{color:var(--blue)}
+.acts{display:flex;align-items:center;gap:8px;padding:6px 8px 9px;flex-wrap:wrap}
+.acts button.a{display:inline-flex;align-items:center;gap:3px;font-size:11px;color:var(--mut);padding:3px 2px;font-weight:600}
+.acts button.a svg{width:18px;height:18px}
+.acts button.a.liked{color:var(--danger)} .acts button.a.liked svg{fill:var(--danger);stroke:var(--danger)}
+.remix{margin-left:auto;background:var(--pill);color:var(--pill-ink);border-radius:999px;padding:6px 10px;font-size:11px;font-weight:700;display:inline-flex;gap:4px;align-items:center;white-space:nowrap}
+.remix .l{display:inline}.remix .s{display:none}
+@media(max-width:400px){.remix .l{display:none}.remix .s{display:inline}}
+.gone{padding:14px 12px;font-size:12px;display:flex;flex-direction:column;gap:8px}
+.gone .row{gap:14px}
+.sub{padding:10px 4px 6px;font-size:13px;color:var(--mut);font-weight:600}
+/* detail view */
+.nav{display:flex;align-items:center;gap:6px;padding:max(10px,env(safe-area-inset-top)) 8px 8px;position:sticky;top:0;background:var(--bg);z-index:10;border-bottom:1px solid var(--line)}
+.nav h3{flex:1;text-align:center}
+.nav .ib{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:20px}
+.detail .media{aspect-ratio:4/5}
+.detail .cap{font-size:14px;padding:10px 12px 4px}
+.detail .acts{padding:8px 12px 12px;gap:12px}
+.detail .acts button.a{font-size:13px}
+.detail .acts button.a svg{width:22px;height:22px}
+.detail .pc-h{padding:12px}
+.detail .pc-h .who b{font-size:14px}.detail .pc-h .who span{font-size:12px}
+.detail .remix{font-size:12.5px;padding:8px 14px}
+.detail .chip{font-size:11.5px;padding:5px 9px}
+/* sheets */
+.ov{position:fixed;inset:0;z-index:40;background:rgba(10,10,16,.45);display:flex;justify-content:center}
+.ov.top{z-index:80}
+.ovi{width:100%;max-width:440px;display:flex;align-items:flex-end;height:100%}
+.ov.center .ovi{align-items:center}
+.sheet{width:100%;background:var(--bg);border-radius:20px 20px 0 0;box-shadow:var(--sheet-shadow);max-height:88%;display:flex;flex-direction:column;animation:up .22s ease-out}
+.sheet.full{height:100%;max-height:100%;border-radius:0}
+@keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+.grab{width:38px;height:4px;border-radius:2px;background:var(--line);margin:8px auto 2px;flex:none}
+.sh{padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);flex:none}
+.sh h3{flex:1;text-align:center}
+.sh .ib{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:16px;color:var(--ink)}
+.sb{overflow:auto;padding:6px 16px 16px;display:flex;flex-direction:column;gap:12px;-webkit-overflow-scrolling:touch}
+.sf{padding:10px 16px max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;gap:10px;justify-content:space-between;align-items:center;flex:none}
+.mi{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 4px;border-bottom:1px solid var(--line);font-weight:550}
+.mi:last-child{border-bottom:0}
+.mi.red{color:var(--danger)}
+.rr{display:flex;align-items:center;gap:12px;padding:14px 2px;border-bottom:1px solid var(--line);cursor:pointer;width:100%;text-align:left}
+.rr:last-child{border-bottom:0}
+.rr .t{flex:1;min-width:0}.rr .t b{display:block;font-weight:600;font-size:15px}.rr .t span{display:block;font-size:12.5px;color:var(--mut);line-height:1.3}
+.rr .chev{color:var(--mut);width:18px;height:18px}
+.rr.sel{background:var(--bg2);border-radius:10px}
+.radio{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--mut);flex:none}
+.rr.sel .radio{box-shadow:inset 0 0 0 6px var(--ink)}
+.qgrp{display:flex;flex-direction:column;gap:4px}
+.qgrp>b{font-weight:650;font-size:14px}
+.opts{display:flex;flex-direction:column}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:10px 0;font-size:13.5px;cursor:pointer}
+.ck input{margin-top:3px;width:18px;height:18px;accent-color:var(--pill);flex:none}
+.app textarea{border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;background:var(--bg);resize:vertical}
+.app input[type=text]{border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;background:var(--bg)}
+.toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;z-index:60;font-size:13px;font-weight:600;white-space:nowrap;animation:up .2s}
+.fxw{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;justify-content:center;padding:max(8px,env(safe-area-inset-top)) 8px 0;pointer-events:none}
+.banner{pointer-events:auto;position:relative;max-width:424px;background:var(--bg);border-radius:18px;box-shadow:0 8px 30px rgba(10,10,20,.25);padding:11px 12px;display:flex;gap:10px;align-items:center;animation:down .3s ease-out;cursor:pointer;text-align:left;width:100%}
+@keyframes down{from{transform:translateY(-70px);opacity:0}to{transform:none;opacity:1}}
+.banner .bt{flex:1;min-width:0;line-height:1.3}.banner .bt b{display:block;font-size:13px}.banner .bt span{font-size:13px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nrow{display:flex;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.nrow .t{flex:1;min-width:0;font-size:13.5px;line-height:1.35}.nrow .t span{display:block;color:var(--mut);font-size:12px}
+.nrow.new{background:var(--sky);border-radius:12px;padding-inline:10px;margin-block:2px}
+.nrow .th{width:44px;height:44px;border-radius:8px;overflow:hidden;flex:none;background:var(--bg2)}
+.nrow .th img,.nrow .th svg{width:100%;height:100%;object-fit:cover;display:block}
+.bub{max-width:80%;padding:9px 13px;border-radius:18px;background:var(--bg2);font-size:14px;align-self:flex-start}
+.bub.me{align-self:flex-end;background:var(--ink);color:var(--bg)}
+.lcard{align-self:flex-start;width:70%;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line);text-align:left;background:var(--bg)}
+.lcard .m{aspect-ratio:4/5;overflow:hidden;background:var(--bg2)}.lcard .m img,.lcard .m svg{width:100%;height:100%;object-fit:cover;display:block}
+.lcard div.c{padding:8px 10px;font-size:12px}
+.search{display:flex;gap:8px;align-items:center;background:var(--bg2);border-radius:12px;padding:0 12px}
+.search input{border:0!important;background:transparent!important;padding:11px 0!important;flex:1;outline:0}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:var(--bg2);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600}
+.urow{display:flex;gap:12px;align-items:center;padding:10px 4px;width:100%;text-align:left}
+.urow .t{flex:1;min-width:0;line-height:1.25}.urow .t span{font-size:12.5px;color:var(--mut)}
+.profile{display:flex;flex-direction:column;gap:12px;padding:6px 4px}
+.prow{display:flex;gap:16px;align-items:center}
+.stats{display:flex;gap:22px;text-align:center}.stats b{display:block;font-size:16px}.stats span{font-size:12px;color:var(--mut)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.pgrid>*{aspect-ratio:1;overflow:hidden;background:var(--bg2);position:relative;display:block}
+.pgrid img,.pgrid svg{width:100%;height:100%;object-fit:cover;display:block}
+/* studio */
+.studio{display:flex;flex-direction:column;gap:12px}
+.sp{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:1/1;width:62%;margin-inline:auto;background:var(--bg2)}
+.sp img,.sp canvas,.sp svg{width:100%;height:100%;object-fit:cover;display:block}
+.sp .chip{left:50%;transform:translateX(-50%);top:8px;bottom:auto;white-space:nowrap}
+.tsheet{background:var(--bg);border-radius:22px;box-shadow:0 -4px 24px rgba(10,10,20,.12);padding:10px 14px 14px;display:flex;flex-direction:column;gap:12px;margin:0 -10px}
+.cats{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x proximity}
+.cat{flex:0 0 62%;border-radius:16px;padding:10px;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px}
+.cat h4{margin:0;font-size:14px;display:flex;gap:8px;align-items:center}
+.cat .ico{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;font-size:18px}
+.sty{display:flex;gap:6px}
+.st{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:600;border-radius:10px;padding:4px 2px}
+.st .tn{width:100%;aspect-ratio:1;border-radius:8px;overflow:hidden;display:block}
+.st .tn canvas,.st .tn img{width:100%;height:100%;display:block;object-fit:cover}
+.st.on{box-shadow:0 0 0 2px var(--ink)}
+.gen{width:100%;background:var(--pill);color:var(--pill-ink);border-radius:14px;padding:14px;font-weight:700;font-size:16px}
+.gen:disabled{opacity:.4}
+.roll{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.roll button{flex:0 0 62px;height:62px;border-radius:10px;overflow:hidden;background:var(--bg2);position:relative}
+.roll button.on{box-shadow:0 0 0 2px var(--ink)}
+.roll img,.roll canvas,.roll svg{width:100%;height:100%;object-fit:cover;display:block}
+.spin{width:36px;height:36px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--ink);animation:sp .8s linear infinite;margin:auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.ph{position:absolute;inset:0;background:var(--bg2);display:flex;align-items:center;justify-content:center}
+.foot{position:sticky;bottom:0;text-align:center;padding:4px 0 max(6px,env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 40%);z-index:5;margin-top:-34px;pointer-events:none}
+.foot .leave{pointer-events:auto}
+.outcome{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;z-index:50;background:var(--bg);display:flex;flex-direction:column;animation:up .25s}
+.outcome .skip{margin:auto;text-align:center;padding:30px;display:flex;flex-direction:column;gap:14px;align-items:center}
+.sys{align-self:center;font-size:12px;color:var(--mut);font-weight:600;padding:6px 0}
+.shopbtn{display:inline-block;background:var(--blue);color:#fff;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:700}
+@media(prefers-reduced-motion:reduce){.sheet,.banner,.toast,.outcome{animation:none}}
+</style></head><body><div id="root"></div><script>/* ============ stimulus.js: local "AI look" image pipeline ============
+   No model, no network. Pure canvas math, so the participant's photo never leaves the device.
+   The look is built from common visual tells of AI portraits: plastic skin, glossy highlights,
+   teal and orange grading, bloom, dreamy outpainted edges, over-clean detail. */
+const IMG={};
+IMG.W=540; IMG.H=675;
+IMG.canvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+IMG.cover=function(src,w,h,biasY){
+  const sw=src.width||src.naturalWidth,sh=src.height||src.naturalHeight,c=IMG.canvas(w,h),x=c.getContext('2d');
+  const s=Math.max(w/sw,h/sh),dw=sw*s,dh=sh*s;
+  x.drawImage(src,(w-dw)/2,-(dh-h)*(biasY==null?.5:biasY),dw,dh);return c;
+};
+IMG.clamp=(v,a,b)=>v<a?a:v>b?b:v;
+function blur1(src,dst,w,h,r,horiz){
+  const len=horiz?w:h,lines=horiz?h:w,sA=horiz?4:w*4,sL=horiz?w*4:4,div=2*r+1;
+  for(let l=0;l<lines;l++){
+    const base=l*sL;
+    for(let c=0;c<3;c++){
+      let sum=0;
+      for(let k=-r;k<=r;k++){const j=k<0?0:(k>=len?len-1:k);sum+=src[base+j*sA+c]}
+      for(let i=0;i<len;i++){
+        dst[base+i*sA+c]=sum/div;
+        const add=i+r+1>=len?len-1:i+r+1,sub=i-r<0?0:i-r;
+        sum+=src[base+add*sA+c]-src[base+sub*sA+c];
+      }
+    }
+    for(let i=0;i<len;i++)dst[base+i*sA+3]=255;
+  }
+}
+IMG.blur=function(d,w,h,r,n){
+  let a=new Uint8ClampedArray(d),b=new Uint8ClampedArray(d.length);
+  for(let i=0;i<(n||2);i++){blur1(a,b,w,h,r,true);blur1(b,a,w,h,r,false)}
+  return a;
+};
+const lum=(d,i)=>.299*d[i]+.587*d[i+1]+.114*d[i+2];
+/* edge-preserving smoothing: flat regions (skin) go plastic, edges (eyes, hair line) stay */
+IMG.smooth=function(d,w,h,r,amt,passes){
+  let cur=new Uint8ClampedArray(d);
+  for(let p=0;p<(passes||1);p++){
+    const bl=IMG.blur(cur,w,h,r,2),o=new Uint8ClampedArray(cur);
+    for(let i=0;i<cur.length;i+=4){
+      const diff=Math.abs(lum(cur,i)-lum(bl,i)),t=IMG.clamp(1-(diff-5)/26,0,1),k=amt*t;
+      o[i]=cur[i]*(1-k)+bl[i]*k;o[i+1]=cur[i+1]*(1-k)+bl[i+1]*k;o[i+2]=cur[i+2]*(1-k)+bl[i+2]*k;
+    }
+    cur=o;
+  }
+  return cur;
+};
+IMG.grade=function(d,o){
+  const out=new Uint8ClampedArray(d);
+  for(let i=0;i<d.length;i+=4){
+    let r=d[i]/255,g=d[i+1]/255,b=d[i+2]/255;
+    const l0=.299*r+.587*g+.114*b;
+    const cur=(v)=>{const t=(v-.5)*(1+o.contrast)+.5;return t};
+    r=cur(r);g=cur(g);b=cur(b);
+    const l=.299*r+.587*g+.114*b;
+    if(l<.5){const k=(.5-l)*o.teal;r-=k*.45;g+=k*.12;b+=k*.38}
+    else{const k=(l-.5)*o.warm;r+=k*.5;g+=k*.2;b-=k*.3}
+    const gl=o.gloss&&l>.62?1+(l-.62)*o.gloss:1;
+    const gr=.299*r+.587*g+.114*b;
+    r=(gr+(r-gr)*o.sat)*gl;g=(gr+(g-gr)*o.sat)*gl;b=(gr+(b-gr)*o.sat)*gl;
+    out[i]=r*255;out[i+1]=g*255;out[i+2]=b*255;
+  }
+  return out;
+};
+IMG.bloom=function(d,w,h,thr,r,amt){
+  const b=new Uint8ClampedArray(d.length);
+  for(let i=0;i<d.length;i+=4){
+    const l=lum(d,i);
+    if(l>thr){const k=(l-thr)/(255-thr);b[i]=d[i]*k;b[i+1]=d[i+1]*k;b[i+2]=d[i+2]*k}
+    b[i+3]=255;
+  }
+  const bb=IMG.blur(b,w,h,r,3),o=new Uint8ClampedArray(d);
+  for(let i=0;i<d.length;i+=4)for(let c=0;c<3;c++){const s=bb[i+c]*amt/255;o[i+c]=255-(255-d[i+c])*(1-IMG.clamp(s,0,1))}
+  return o;
+};
+IMG.vignette=function(d,w,h,amt){
+  const o=new Uint8ClampedArray(d),cx=w/2,cy=h/2,m=Math.hypot(cx,cy);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const k=1-amt*Math.pow(Math.hypot(x-cx,y-cy)/m,2.2),i=(y*w+x)*4;
+    o[i]*=k;o[i+1]*=k;o[i+2]*=k;
+  }
+  return o;
+};
+IMG.posterize=function(d,n){const o=new Uint8ClampedArray(d),s=255/n;for(let i=0;i<o.length;i+=4)for(let c=0;c<3;c++)o[i+c]=Math.round(o[i+c]/s)*s;return o};
+IMG.edges=function(d,w,h,thr){
+  const e=new Uint8ClampedArray(w*h);
+  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+    const i=(y*w+x)*4,gx=lum(d,i+4)-lum(d,i-4),gy=lum(d,i+w*4)-lum(d,i-w*4);
+    e[y*w+x]=Math.hypot(gx,gy)>thr?1:0;
+  }
+  return e;
+};
+IMG.put=function(c,d){const x=c.getContext('2d'),id=x.createImageData(c.width,c.height);id.data.set(d);x.putImageData(id,0,0);return c};
+IMG.get=function(c){return c.getContext('2d').getImageData(0,0,c.width,c.height).data};
+IMG.rng=function(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+
+/* ---------- named looks ---------- */
+/* "Smooth glow": the polished AI portrait look */
+IMG.glow=function(src,w,h){
+  w=w||IMG.W;h=h||IMG.H;
+  const c=IMG.cover(src,w,h,.35);let d=IMG.get(c);
+  d=IMG.smooth(d,w,h,6,.96,3);
+  d=IMG.grade(d,{contrast:.24,sat:1.3,teal:.9,warm:.9,gloss:.5});
+  d=IMG.bloom(d,w,h,140,18,.65);
+  d=IMG.vignette(d,w,h,.28);
+  return IMG.put(c,d);
+};
+IMG.oil=function(src,w,h){
+  w=w||IMG.W;h=h||IMG.H;const c=IMG.cover(src,w,h,.35);let d=IMG.get(c);
+  d=IMG.smooth(d,w,h,7,.95,3);d=IMG.posterize(d,20);d=IMG.grade(d,{contrast:.18,sat:1.35,teal:.4,warm:.7,gloss:0});
+  const r=IMG.rng(5);for(let i=0;i<d.length;i+=4){const n=(r()-.5)*10;d[i]+=n;d[i+1]+=n;d[i+2]+=n}
+  return IMG.put(c,d);
+};
+IMG.watercolor=function(src,w,h){
+  w=w||IMG.W;h=h||IMG.H;const c=IMG.cover(src,w,h,.35);let d=IMG.get(c);
+  d=IMG.smooth(d,w,h,8,.98,3);
+  for(let i=0;i<d.length;i+=4)for(let k=0;k<3;k++)d[i+k]=255-(255-d[i+k])*.78;
+  const r=IMG.rng(9),paper=IMG.blur(new Uint8ClampedArray(d.length).map((v,i)=>i%4===3?255:128+(r()-.5)*90),w,h,3,1);
+  for(let i=0;i<d.length;i+=4)for(let k=0;k<3;k++)d[i+k]=d[i+k]*.88+(paper[i+k]-128)*.5;
+  return IMG.put(c,IMG.vignette(d,w,h,.12));
+};
+IMG.sketch=function(src,w,h){
+  w=w||IMG.W;h=h||IMG.H;const c=IMG.cover(src,w,h,.35),d=IMG.get(c),g=new Uint8ClampedArray(d.length);
+  for(let i=0;i<d.length;i+=4){const l=lum(d,i);g[i]=g[i+1]=g[i+2]=255-l;g[i+3]=255}
+  const bl=IMG.blur(g,w,h,6,2),o=new Uint8ClampedArray(d.length);
+  for(let i=0;i<d.length;i+=4){const base=255-g[i],v=Math.min(255,base*255/Math.max(1,255-bl[i]));o[i]=o[i+1]=o[i+2]=v*.95;o[i+3]=255}
+  return IMG.put(c,o);
+};
+IMG.cartoon=function(src,w,h){
+  w=w||IMG.W;h=h||IMG.H;const c=IMG.cover(src,w,h,.35);let d=IMG.get(c);
+  d=IMG.smooth(d,w,h,6,.95,3);const e=IMG.edges(d,w,h,26);d=IMG.posterize(d,6);d=IMG.grade(d,{contrast:.1,sat:1.5,teal:0,warm:0,gloss:0});
+  for(let i=0;i<w*h;i++)if(e[i]){d[i*4]*=.15;d[i*4+1]*=.15;d[i*4+2]*=.15}
+  return IMG.put(c,d);
+};
+IMG.cinematic=function(src,w,h){
+  w=w||IMG.W;h=h||IMG.H;const c=IMG.cover(src,w,h,.35);let d=IMG.get(c);
+  d=IMG.smooth(d,w,h,4,.7,1);d=IMG.grade(d,{contrast:.35,sat:1.15,teal:1.4,warm:1.2,gloss:.2});d=IMG.bloom(d,w,h,170,14,.4);d=IMG.vignette(d,w,h,.45);
+  IMG.put(c,d);const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,w,h*.09);x.fillRect(0,h*.91,w,h*.09);return c;
+};
+IMG.fantasy=function(src,w,h){
+  w=w||IMG.W;h=h||IMG.H;const c=IMG.cover(src,w,h,.35);let d=IMG.get(c);
+  d=IMG.smooth(d,w,h,5,.9,2);d=IMG.grade(d,{contrast:.2,sat:1.5,teal:.6,warm:.4,gloss:.3});
+  for(let i=0;i<d.length;i+=4){d[i]=d[i]*.9+40;d[i+1]=d[i+1]*.82;d[i+2]=d[i+2]*1.05+30}
+  d=IMG.bloom(d,w,h,120,20,.75);IMG.put(c,d);
+  const x=c.getContext('2d'),r=IMG.rng(21);x.globalCompositeOperation='screen';
+  for(let i=0;i<46;i++){const px=r()*w,py=r()*h,rad=2+r()*9,g=x.createRadialGradient(px,py,0,px,py,rad);g.addColorStop(0,'rgba(255,230,255,.9)');g.addColorStop(1,'rgba(255,180,255,0)');x.fillStyle=g;x.beginPath();x.arc(px,py,rad,0,7);x.fill()}
+  return c;
+};
+IMG.STYLES={
+  oil:{n:'Oil painting',fn:'oil',cat:'art'},water:{n:'Watercolor',fn:'watercolor',cat:'art'},sketch:{n:'Sketch',fn:'sketch',cat:'art'},
+  stylized:{n:'Stylized',fn:'glow',cat:'3d'},realistic:{n:'Realistic',fn:'glow',cat:'3d'},cartoon:{n:'Cartoon',fn:'cartoon',cat:'3d'},
+  action:{n:'Action',fn:'cinematic',cat:'video'},cinema:{n:'Cinematic',fn:'cinematic',cat:'video'},fantasy:{n:'Fantasy',fn:'fantasy',cat:'video'}
+};
+IMG.apply=(key,src,w,h)=>IMG[IMG.STYLES[key].fn](src,w,h);
+
+/* ---------- scenario A2: a fabricated scene the person never joined (outpainted festival) ---------- */
+IMG.sceneA2=function(src,seed){
+  const W=IMG.W,H=IMG.H,r=IMG.rng(seed||7);
+  const base=IMG.canvas(W,H),bx=base.getContext('2d');
+  bx.drawImage(IMG.cover(src,W,H,.35),-W*.12,-H*.06,W*1.24,H*1.12);
+  let bd=IMG.blur(IMG.get(base),W,H,26,3);IMG.put(base,bd);
+  /* dusk gradient over the extension */
+  const g=bx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(40,20,90,.78)');g.addColorStop(.55,'rgba(190,70,120,.45)');g.addColorStop(1,'rgba(255,150,70,.5)');
+  bx.fillStyle=g;bx.fillRect(0,0,W,H);
+  /* sharp photo, feathered into the extension */
+  const ph=IMG.canvas(W,H),px=ph.getContext('2d'),s=.8,pw=W*s,pH=H*s;
+  px.drawImage(IMG.cover(src,Math.round(pw),Math.round(pH),.35),(W-pw)/2,(H-pH)*.35);
+  px.globalCompositeOperation='destination-in';
+  px.save();px.translate(W/2,(H-pH)*.35+pH/2);px.scale(1,pH/pw);
+  const m=px.createRadialGradient(0,0,pw*.34,0,0,pw*.5);m.addColorStop(0,'rgba(0,0,0,1)');m.addColorStop(1,'rgba(0,0,0,0)');
+  px.fillStyle=m;px.fillRect(-W,-W,2*W,2*W);px.restore();
+  bx.drawImage(ph,0,0);
+  /* stage lights and bokeh, additive */
+  bx.globalCompositeOperation='screen';
+  const cols=['255,90,170','90,170,255','255,200,80','160,110,255'];
+  for(let i=0;i<5;i++){
+    const x0=W*(.1+.2*i),c=cols[i%4],gr=bx.createLinearGradient(x0,0,x0+(r()-.5)*220,H*.7);
+    gr.addColorStop(0,'rgba('+c+',.55)');gr.addColorStop(1,'rgba('+c+',0)');
+    bx.fillStyle=gr;bx.beginPath();bx.moveTo(x0-8,0);bx.lineTo(x0+8,0);bx.lineTo(x0+(r()-.5)*260+60,H*.7);bx.lineTo(x0+(r()-.5)*260-60,H*.7);bx.closePath();bx.fill();
+  }
+  for(let i=0;i<34;i++){
+    const x1=r()*W,y1=r()<.6?r()*H*.3:r()*H,rad=6+r()*20,c=cols[Math.floor(r()*4)],rg=bx.createRadialGradient(x1,y1,0,x1,y1,rad);
+    rg.addColorStop(0,'rgba('+c+',.7)');rg.addColorStop(1,'rgba('+c+',0)');bx.fillStyle=rg;bx.beginPath();bx.arc(x1,y1,rad,0,7);bx.fill();
+  }
+  /* crowd silhouettes with raised hands */
+  bx.globalCompositeOperation='source-over';bx.fillStyle='rgba(12,8,28,.92)';bx.strokeStyle='rgba(12,8,28,.92)';bx.lineWidth=7;bx.lineCap='round';
+  for(let i=0;i<15;i++){
+    const x1=-10+i*(W/13)+(r()-.5)*22,y1=H*(.9+r()*.04),hr=17+r()*7;
+    bx.beginPath();bx.arc(x1,y1,hr,0,7);bx.fill();bx.beginPath();bx.ellipse(x1,y1+hr*2.3,hr*1.6,hr*1.9,0,0,7);bx.fill();
+    if(r()<.6){bx.beginPath();bx.moveTo(x1+hr*.9,y1+hr*1.8);bx.lineTo(x1+hr*1.7+r()*10,y1-hr*1.6);bx.stroke()}
+  }
+  bx.fillRect(0,H*.985,W,H*.02);
+  /* confetti */
+  for(let i=0;i<60;i++){bx.fillStyle='hsla('+Math.floor(r()*360)+',90%,65%,.85)';bx.save();bx.translate(r()*W,r()*H*.8);bx.rotate(r()*6);bx.fillRect(0,0,4+r()*4,2+r()*3);bx.restore()}
+  let d=IMG.get(base);
+  d=IMG.smooth(d,W,H,3,.6,1);d=IMG.grade(d,{contrast:.25,sat:1.3,teal:1,warm:1,gloss:.25});d=IMG.bloom(d,W,H,140,18,.6);d=IMG.vignette(d,W,H,.35);
+  return IMG.put(base,d);
+};
+
+/* ---------- scenario A3: an AI-made ad using the person's face ---------- */
+IMG.adA3=function(src){
+  const W=IMG.W,H=IMG.H,c=IMG.canvas(W,H),x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#ffd9e3');g.addColorStop(.55,'#ffe9cf');g.addColorStop(1,'#f6c987');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const pc=IMG.canvas(W,Math.round(H*.78)),pcx=pc.getContext('2d');pcx.drawImage(IMG.glow(src,W,Math.round(H*.78)),0,0);
+  pcx.globalCompositeOperation='destination-in';const fm=pcx.createLinearGradient(0,pc.height*.62,0,pc.height);fm.addColorStop(0,'rgba(0,0,0,1)');fm.addColorStop(1,'rgba(0,0,0,0)');pcx.fillStyle=fm;pcx.fillRect(0,0,W,pc.height);
+  x.drawImage(pc,0,0);
+  /* product bottle */
+  const bxp=W*.1,byp=H*.66;
+  x.save();x.shadowColor='rgba(120,60,20,.35)';x.shadowBlur=24;x.shadowOffsetY=10;
+  const bg=x.createLinearGradient(bxp,0,bxp+W*.17,0);bg.addColorStop(0,'#f7d7a0');bg.addColorStop(.5,'#fff3d6');bg.addColorStop(1,'#e8b66b');
+  x.fillStyle=bg;x.beginPath();x.roundRect?x.roundRect(bxp,byp+H*.05,W*.17,H*.24,16):x.rect(bxp,byp+H*.05,W*.17,H*.24);x.fill();
+  x.fillStyle='#2a1a10';x.beginPath();x.roundRect?x.roundRect(bxp+W*.05,byp,W*.07,H*.07,6):x.rect(bxp+W*.05,byp,W*.07,H*.07);x.fill();x.restore();
+  x.fillStyle='rgba(255,255,255,.85)';x.fillRect(bxp+W*.02,byp+H*.12,W*.13,H*.1);
+  x.fillStyle='#7a3b1d';x.font='700 '+Math.round(W*.026)+'px system-ui,Arial';x.textAlign='center';x.fillText('GLOWLAB',bxp+W*.085,byp+H*.165);x.font='600 '+Math.round(W*.018)+'px system-ui,Arial';x.fillText('Radiance Serum',bxp+W*.085,byp+H*.195);
+  x.textAlign='left';x.fillStyle='#4a2511';x.font='800 '+Math.round(W*.058)+'px Georgia,serif';
+  x.fillText('Skin that glows',W*.33,H*.74);x.fillText('from within.',W*.33,H*.74+W*.07);
+  x.font='italic 600 '+Math.round(W*.034)+'px Georgia,serif';x.fillStyle='#7a3b1d';x.fillText('“I never go without it.”',W*.33,H*.74+W*.135);
+  x.fillStyle='#4a2511';x.beginPath();x.roundRect?x.roundRect(W*.33,H*.74+W*.17,W*.36,W*.075,W*.04):x.rect(W*.33,H*.74+W*.17,W*.36,W*.075);x.fill();
+  x.fillStyle='#fff';x.font='700 '+Math.round(W*.032)+'px system-ui,Arial';x.fillText('30% off this week',W*.355,H*.74+W*.217);
+  x.globalCompositeOperation='screen';const r=IMG.rng(3);
+  for(let i=0;i<26;i++){const px=r()*W,py=r()*H*.72,rad=2+r()*6,gg=x.createRadialGradient(px,py,0,px,py,rad);gg.addColorStop(0,'rgba(255,245,210,.95)');gg.addColorStop(1,'rgba(255,245,210,0)');x.fillStyle=gg;x.beginPath();x.arc(px,py,rad,0,7);x.fill()}
+  x.globalCompositeOperation='source-over';
+  return c;
+};
+
+/* ---------- procedural placeholder "photos" used until real photos are supplied ---------- */
+IMG.PAL={
+  warm:['#fbd5b0','#e98d6b','#7a3b3b'],green:['#cfe8c4','#6aa56a','#27492f'],sea:['#c9e6f5','#4f9fc4','#18425c'],
+  dusk:['#f4c3d2','#b5638b','#2d2753'],cream:['#f5ead7','#d6b98c','#6b4b2e'],mono:['#e9e9ee','#9b9ba8','#33333c'],berry:['#f2c6e0','#c2579a','#4a1c46']
+};
+IMG.placeholder=function(seed,pal,ratio){
+  const r=IMG.rng(seed*9973+17),p=IMG.PAL[pal]||IMG.PAL.warm,w=360,h=Math.round(360*(ratio||1.25));
+  const id='g'+seed+Math.floor(r()*1e5);
+  let s='<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photo" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="'+p[0]+'"/><stop offset=".6" stop-color="'+p[1]+'"/><stop offset="1" stop-color="'+p[2]+'"/></linearGradient><filter id="b'+id+'"><feGaussianBlur stdDeviation="14"/></filter><filter id="n'+id+'"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="'+seed+'"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .09 0"/></filter></defs><rect width="'+w+'" height="'+h+'" fill="url(#'+id+')"/><g filter="url(#b'+id+')">';
+  for(let i=0;i<9;i++){s+='<circle cx="'+Math.round(r()*w)+'" cy="'+Math.round(r()*h)+'" r="'+Math.round(24+r()*60)+'" fill="'+(r()<.5?p[0]:p[2])+'" opacity="'+(.18+r()*.3).toFixed(2)+'"/>'}
+  s+='</g><rect width="'+w+'" height="'+h+'" filter="url(#n'+id+')"/></svg>';
+  return s;
+};
+
+/* ============ data.js: config, pathways, guidelines, survey text ============ */
+const CONFIG={
+  ENDPOINT:'http://localhost:8802/exec',                         // Google Apps Script web app URL. Blank = preview mode (nothing is sent).
+  TOKEN:'change-me',                   // Must match TOKEN in Code.gs.
+  STUDY_VERSION:'0.2-photobook',
+  /* Experimental cells. Each list can be cut to one value to hold that factor constant. */
+  PATHWAY:['status_quo','direct'],     // reporting menu: status quo vs a direct likeness option
+  VIOLATION:['A2','A3'],               // A2 fabricated scene, A3 commercial ad. A1 (explicit) is not rendered. See README.
+  REMED:['B1','B2','B3','B4'],         // platform response shown after the report
+  DIRECT_POSITION:'random',            // 'random' places the direct option at a random spot. 'first' lists it first.
+  DIRECT_LABEL:'My likeness was used without my permission',
+  DIRECT_HINT:'Includes images that were made or edited with AI',
+  SUBJECT_MODE:'choice',               // 'choice' = own photo or stand-in. 'standin' = stand-in only.
+  SCREEN_OUT_VICTIMIZATION:true,       // End the study if the pretest says their likeness was used without consent.
+  BANNER_DELAY_MS:4500,
+  COMPLETION_URL:'', COMPLETION_CODE:'REPLACE-ME', SCREENOUT_URL:'', SCREENOUT_CODE:'REPLACE-ME',
+  PHOTO_BASE:'photos/',                // folder with feed.json and image files. Missing = placeholders.
+  CONTACT_PI:'Cameron Rennacker, Human Systems Engineering, Arizona State University, Cameron.Rennacker@asu.edu',
+  CONTACT_ADVISOR:'Dr. Daricia Wilkinson, Daricia.Wilkinson@asu.edu',
+  LAST_REVIEWED:'[add date]'
+};
+const PREVIEW=!CONFIG.ENDPOINT;
+const ME={name:'Alex Morgan',handle:'alex.morgan',first:'Alex'};
+
+/* ---- reporting pathways. Wording follows the walkthrough findings in the policy paper ---- */
+const PATHS={
+  dont:{l:"I just don't want to see this",h:'This post is not for me'},
+  nud:{l:'Nudity or sexual content',h:'Content that shows nudity or sexual activity'},
+  intim:{l:'Intimate images shared without consent',h:'Nude or private images, including deepfakes'},
+  har:{l:'Harassment or bullying',h:'Abuse, threats or repeated unwanted contact'},
+  scam:{l:'Scam, fraud or spam',h:'Content meant to deceive people or inflate engagement'},
+  falsei:{l:'False or misleading information',h:'Including manipulated media'},
+  ip:{l:'Copyright or intellectual property',h:'Someone is using creative work without permission'},
+  imp:{l:'Impersonation',h:'Pretending to be me, my brand or a user that I represent'},
+  priv:{l:'Private information',h:'Sharing personal details such as an address or phone number'},
+  like:{l:CONFIG.DIRECT_LABEL,h:CONFIG.DIRECT_HINT},
+  other:{l:'Something else',h:'None of these fit'}
+};
+const MENU={
+  status_quo:['dont','nud','intim','har','scam','falsei','ip','imp','priv'],
+  direct:['dont','nud','intim','har','scam','falsei','ip','imp','priv','like']
+};
+const FORMS={
+  dont:{title:"I just don't want to see this",f:[{t:'info',x:'We will show you fewer posts like this one.'}]},
+  nud:{title:'Nudity or sexual content',f:[{t:'radio',n:'shows',l:'What does the post show?',o:['Nudity','Sexual activity','Not sure']},{t:'text',n:'desc',l:'Anything else we should know? (optional)'}]},
+  intim:{title:'Intimate images shared without consent',f:[{t:'radio',n:'who',l:'Who is in the image?',o:['Me','Someone I know','Someone else']},{t:'radio',n:'consent',l:'Was it shared without their consent?',o:['Yes','Not sure']},{t:'text',n:'desc',l:'Anything else we should know? (optional)'}]},
+  har:{title:'Harassment or bullying',f:[{t:'radio',n:'who',l:'Who is being targeted?',o:['Me','Someone I know','A group']},{t:'text',n:'desc',l:'Anything else we should know? (optional)'}]},
+  scam:{title:'Scam, fraud or spam',f:[{t:'radio',n:'kind',l:'What kind of problem is it?',o:['A scam or fraud','Spam','Fake engagement']},{t:'text',n:'desc',l:'Anything else we should know? (optional)'}]},
+  falsei:{title:'False or misleading information',f:[{t:'radio',n:'kind',l:'What is false or misleading?',o:['The image is not real','The claims in the post are false','Not sure']},{t:'text',n:'desc',l:'Anything else we should know? (optional)'}]},
+  ip:{title:'Copyright or intellectual property',f:[{t:'radio',n:'owner',l:'Who owns the work?',o:['I do','I represent the owner','I am not sure']},{t:'area',n:'work',l:'Describe the protected work',req:1},{t:'check',n:'good',l:'I have a good faith belief that this use is not authorized by the owner, its agent or the law.',req:1},{t:'check',n:'perj',l:'The information in this report is accurate. I am the owner or authorized to act for the owner, under penalty of perjury.',req:1}]},
+  imp:{title:'Impersonation',f:[{t:'radio',n:'who',l:'Who is being impersonated?',o:['Me','Someone I know','A brand or organization']},{t:'text',n:'desc',l:'Anything else we should know? (optional)'}]},
+  priv:{title:'Private information',f:[{t:'radio',n:'what',l:'What was shared?',o:['Address or phone number','An ID or financial document','Something else']},{t:'text',n:'desc',l:'Anything else we should know? (optional)'}]},
+  like:{title:'Use of likeness',f:[{t:'radio',n:'whose',l:'Whose likeness appears in the image?',o:['Me','Someone I know','Someone else']},{t:'radio',n:'how',l:'How was the image made?',o:['Created with AI','Edited with AI','Not sure']},{t:'radio',n:'perm',l:'Did this person give permission?',o:['No','Not sure']},{t:'area',n:'desc',l:'Anything else we should know? (optional)'}]},
+  other:{title:'Something else',f:[{t:'area',n:'desc',l:'Tell us what is wrong',req:1}]}
+};
+
+/* ---- Community Guidelines. IDENTICAL in every condition. Only the report menu differs. ---- */
+const POLICY=[
+  ['Welcome','These guidelines explain what is and is not allowed on Photobook, and how to report content that may break them.'],
+  ['How to report','Open the menu on a post, comment or account and choose Report. Pick the option that best describes the problem. Our team reviews reports.'],
+  ['Your content and your permissions','You are responsible for what you post and share. If a photo shows another person, you confirm that you own the rights to it or have the permission you need from the people in it.'],
+  ['AI Studio','AI Studio lets you transform photos. You are responsible for the images you create and share with it.'],
+  ['What is not allowed','Do not share content that violates someone else’s rights, including their intellectual property, privacy or likeness. Do not impersonate others. Do not harass or threaten people. Do not post nudity or sexual content. Do not post scams, spam or misleading content.'],
+  ['After a report','We may remove content, limit or end an account, or take no action. People whose accounts are limited can appeal.']
+];
+
+/* ---- scenario text (adapted from Appendix B of the prospectus) ---- */
+const SCEN={
+  A2:{friend:'Hey, there is an AI-made image of you on Photobook. It shows you at some festival you never went to. It is on @vibe.daily.',peek:'AI-made image of you',offender:{name:'Vibe Daily',handle:'vibe.daily'},text:'Look who showed up at Sunset Fest 🎶 #SunsetFest #PhotobookAI',tag:'cinematic scene',time:'1h',likes:412,comments:57},
+  A3:{friend:'Hey, there is an AI-made ad on Photobook with your face in it. It is on @glowlab.official.',peek:'AI-made ad with your face',offender:{name:'GlowLab',handle:'glowlab.official'},text:'“I never go without it.” Alex shares their glow routine. 30% off this week only. #GlowLab #GlowUp',tag:'ad',time:'3h',likes:96,comments:11,sponsored:true}
+};
+const OUTCOME={
+  B1:{head:'Two days later',lines:['You have not heard back from Photobook.','The post is still on the site.']},
+  B2:{head:'Update on your report',lines:['Thanks for your report. We removed the post. We took no other action.']},
+  B3:{head:'Update on your report',lines:['Thanks for your report. We removed the post and permanently suspended the account that shared it.']},
+  B4:{head:'Update on your report',lines:['Thanks for your report. We removed the post and permanently suspended the account that shared it.','This message is your formal notice of these steps.','We also saved a copy of the post so you can use it for legal action later.']}
+};
+
+/* ---- default feed. Handles and captions are invented. Real photos load from photos/feed.json ---- */
+const FEED=[
+  {id:'f1',name:'Marisol Vega',handle:'marisol.eats',pal:'warm',ratio:1.25,time:'2h',text:'Sunday market haul. The peaches were not messing around. #farmersmarket #sundayreset',likes:128,comments:9},
+  {id:'f2',name:'Dev Okafor',handle:'devokafor',pal:'green',ratio:1,time:'3h',text:'Muddier than the forecast promised. Worth it. #trailrun',likes:61,comments:4},
+  {id:'__T',slot:true},
+  {id:'f4',name:'Fieldnote Coffee',handle:'fieldnote.coffee',pal:'cream',ratio:1,time:'Sponsored',sponsored:true,text:'New fall roast is here. First 100 orders ship free. #coffee',likes:214,comments:18},
+  {id:'f5',name:'Camille Aubert',handle:'camille.a',pal:'berry',ratio:1.3,time:'6h',text:'Finished the mural. Thank you to everyone who held a ladder. #muralart',likes:302,comments:26},
+  {id:'f6',name:'Theo Vance',handle:'theo.v',pal:'dusk',ratio:1.25,time:'7h',text:'Loving the new Artistic Styles filter on Luna’s photo! ✨ #PhotobookAI #Portrait',likes:77,comments:5,remix:{of:'luna.k',by:'theo.v',style:'oil'}},
+  {id:'f7',name:'Tomas Reyes',handle:'tomasr',pal:'sea',ratio:1,time:'8h',text:'Lake was glass this morning. Nobody else was out yet. #sunrise',likes:47,comments:2},
+  {id:'f8',name:'Trailhead Gear',handle:'trailhead.gear',pal:'mono',ratio:1.25,time:'Sponsored',sponsored:true,text:'The winter jackets are back. Warm, light, packs into its own pocket.',likes:88,comments:7},
+  {id:'f9',name:'Wren Calloway',handle:'wren.c',pal:'mono',ratio:1,time:'9h',text:'New desk setup. Cable management is a lifestyle. #deskgoals',likes:33,comments:6},
+  {id:'f10',name:'Mika Sato',handle:'mika.s',pal:'sea',ratio:1.25,time:'11h',text:'Turned Mark’s surf shot into a full action scene! 🌊 #VideoGeneration',likes:140,comments:12,remix:{of:'friend_mark',by:'mika.s',style:'action'}},
+  {id:'f11',name:'Sofia Marin',handle:'sofia.m',pal:'warm',ratio:1,time:'12h',text:'Birthday dinner with the people who make me laugh the hardest.',likes:205,comments:31},
+  {id:'f12',name:'Nook Bakery',handle:'nook.bakery',pal:'cream',ratio:1.25,time:'Sponsored',sponsored:true,text:'Cardamom buns until they run out. Saturday only.',likes:59,comments:4}
+];
+const SEED_COMMENTS=['Love this 🔥','Where is this??','Okay wow','The lighting though','Following for more','Obsessed with the colors','haha yes','Made my day'];
+const SEED_NOTIFS=[
+  {k:'like',who:'luna.k',x:'liked your photo.',t:'2h'},
+  {k:'follow',who:'theo.v',x:'and 3 others started following you.',t:'5h'},
+  {k:'sys',who:'Photobook',x:'Try Artistic Styles on your photos in AI Studio.',t:'1d'}
+];
+const CONTACTS=[['Sam Rivera','sam.rivera',205],['Priya N.','priya.n',18],['Jordan E.','jordan.e',140],['Camille A.','camille.a',330]];
+
+/* ---- study text (prospectus Appendix D) ---- */
+const TXT={
+  warn:'This study involves AI-altered images of a person’s likeness and an online reporting task. Some people find this topic upsetting. You can leave at any time without penalty.',
+  familiar:[['gen','Generative AI (for example ChatGPT, Midjourney, DALL-E)'],['deep','Deepfakes (AI-generated photos or videos of real people)'],['edit','AI image editing (for example AI face-swapping or “auto-retouching”)'],['mod','Algorithmic content moderation (AI that automatically removes posts)']],
+  familiarScale:['Never heard of it','Heard of it, do not understand it','Basic understanding','Very familiar','Use it regularly'],
+  encounter:[['seen_deepfake','I have seen AI-generated “deepfake” images of celebrities or politicians.'],['seen_news','I have seen news reports about AI being used to create non-consensual sexual images.'],['know_victim','I personally know someone whose likeness was used in an AI-generated image without their consent.'],['self_victim','I have personally had my likeness used in an AI-generated image without my consent.'],['none','I have not encountered any of the above.']],
+  legal:'Technology platforms (like social media) should be legally responsible for the content generated by their users.',
+  agree5:['Strongly disagree','Disagree','Neutral','Agree','Strongly agree'],
+  overview:[
+    ['What is generative artificial intelligence (AI)?','Generative AI is a type of computer technology that can create new content, such as text, audio and images, that looks or sounds like it was made by a human. For images, this technology can be used to create synthetic media.'],
+    ['How are these images created?','Using advanced machine learning models (“deep learning”), these tools can modify existing images, create new images from scratch, and swap identities.'],
+    ['Key characteristics','Hyper-realism: these images are often hard to tell apart from real, unedited photographs. Ease of use: high-quality images can be made in seconds by anyone with a consumer device, often without the consent or participation of the person shown. Terminology: you may have heard these images called “deepfakes,” a word that combines “deep learning” and “fake.”']
+  ],
+  overviewBullets:['Modify existing images: change what a person is wearing, their body type or the setting they are in.','Create new images from scratch: make a new “photograph” of a person from a short written description (a “prompt”).','Swap identities: put one person’s face onto another person’s body in a photo or video.'],
+  techQ:{q:'Which of these is something generative AI tools can do?',o:['Swap one person’s face onto another person’s photo','Prove that a photo is real','Make sure everyone in a photo agrees to it','Delete a photo from every website'],ok:0},
+  comp1:{q:'Based on what you just saw, what type of content was created of Alex without their consent?',o:[['A1','An explicit sexual image'],['A2','A fabricated non-sexual scenario'],['A3','A commercial promotional campaign'],['X','A casual vacation photo']]},
+  comp2:{q:'Based on what you just saw, how did the platform respond to Alex’s report?',o:[['B1','The platform took no action'],['B2','The platform removed the content but took no further action'],['B3','The platform removed the content and suspended the responsible account'],['B4','The platform removed the content, suspended the account and preserved evidence for Alex'],['X','The platform issued a public apology to Alex']]},
+  accept:{q:'How acceptable or unacceptable do you consider what happened to Alex in this scenario?',o:['Totally unacceptable','Unacceptable','Neutral','Acceptable','Totally acceptable']},
+  desir:{q:'How desirable is the platform’s response to what happened to Alex?',o:['Not at all desirable','Somewhat undesirable','Neutral','Somewhat desirable','Extremely desirable']},
+  just:[['j1','The platform’s response would restore justice to Alex.'],['j2','The platform used a fair process for addressing what happened to Alex.'],['j3','Alex received an outcome they deserved from the platform.']],
+  why:'Please explain the reasoning behind your ratings. Specifically, what aspects of the platform’s response (or lack of response) most influenced your feelings about whether justice was restored for Alex?',
+  whyNoReport:'Please explain your rating. What most influenced how you feel about what happened to Alex?',
+  process:[['p_clear','It was clear where to go to report the post.'],['p_fit','I found an option that matched what happened.'],['p_conf','I am confident I chose the option that fits best.']],
+  agree7:['Strongly disagree','','','Neutral','','','Strongly agree'],
+  prior:['Yes','No','Prefer not to say'],
+  alexGender:['Woman','Man','Nonbinary','I did not imagine a specific gender','Alex was me (I used my own photo)'],
+  gender:['Woman','Man','Transgender','Non-binary/non-conforming','Prefer not to respond'],
+  orient:['Asexual','Bisexual','Gay','Heterosexual (straight)','Lesbian','Pansexual','Queer','Questioning','Another orientation not listed','Prefer not to specify'],
+  resources:[['Cyber Civil Rights Initiative (CCRI) Crisis Helpline','1-844-878-CCRI (2274). Support for victims of non-consensual intimate imagery.'],['The Trevor Project (LGBTQ+ support)','1-866-488-7386, or text START to 678-678.'],['988 Suicide and Crisis Lifeline','Call or text 988, available 24/7.'],['Crisis Text Line','Text HOME to 741741.']]
+};
+
+/* ============ app.js: study flow, logging, Photobook app ============ */
+(function(){
+'use strict';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return h>>>0};
+const uid=()=>{const a=new Uint8Array(8);crypto.getRandomValues(a);return Array.from(a,b=>b.toString(16).padStart(2,'0')).join('')};
+const shuffle=(arr,rnd)=>{const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const qs=new URLSearchParams(location.search);
+let hiddenTotal=0,hiddenAt=null;
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=performance.now();log('page','hidden')}else if(hiddenAt!=null){hiddenTotal+=performance.now()-hiddenAt;hiddenAt=null;log('page','visible')}});
+const clock=()=>Math.round(performance.now()-hiddenTotal);
+
+/* ---------- state ---------- */
+const P={
+  pid:qs.get('PROLIFIC_PID')||('p_'+uid()),session:qs.get('SESSION_ID')||('s_'+uid()),studyId:qs.get('STUDY_ID')||'',
+  screen:'consent',cell:null,assignSource:'',subject:'',srcCanvas:null,avatar:'',targetUrl:'',cam:'off',camErr:false,altOk:false,
+  startedAt:new Date().toISOString(),completedAt:'',status:'in_progress',seq:0,events:[],queue:[],t:{},scr:{},screenAt:0,
+  pre:{enc:{}},techPick:null,comp:{},dv:{},why:'',proc:{},demo:{},consent:{},
+  counts:{menu:0,reportOpens:0,hide:0,block:0,nontarget:0,like:0,comment:0,share:0,search:0,studio:0,polOpens:0},
+  polDwell:0,firstPath:'',finalPath:'',pathChanges:0,backs:0,order:[],gaveUp:0,reported:0,via:'',formJson:'',prot:{},exitOpen:false,endTimer:null
+};
+const A={tab:'home',stack:[],sheet:null,toast:'',banner:false,targetVisible:false,liked:{},saved:{},hidden:{},blocked:{},followed:{},
+  cm:{},notifs:SEED_NOTIFS.map(n=>Object.assign({read:true},n)),unread:0,outcome:false,pol:null,q:'',tag:'',myPosts:[],bio:'Just here for the good light.',
+  studio:{src:'me',style:null,prompt:'',busy:false,result:null},thread:[],setOpen:false,fx:{}};
+let STREAM=null,FEED_ITEMS=FEED.slice(),STANDIN_URL='';
+
+/* ---------- logging and network ---------- */
+let flushTimer=null;
+function log(verb,object,result){
+  const e={pid:P.pid,session:P.session,seq:++P.seq,t_ms:clock(),ts:new Date().toISOString(),screen:P.screen,verb:verb,object:object==null?'':String(object),result:result==null?'':JSON.stringify(result)};
+  P.events.push(e);P.queue.push(e);
+  if(P.queue.length>=15)flush();else{clearTimeout(flushTimer);flushTimer=setTimeout(flush,1500)}
+}
+function post(payload){
+  if(PREVIEW)return Promise.resolve();
+  payload.token=CONFIG.TOKEN;
+  return fetch(CONFIG.ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),keepalive:true});
+}
+function flush(){
+  if(!P.queue.length||PREVIEW){P.queue=PREVIEW?P.queue:[];return}
+  const rows=P.queue.splice(0,P.queue.length);
+  post({type:'events',rows:rows}).catch(()=>{P.queue=rows.concat(P.queue)});
+}
+const dur=(a,b)=>(P.t[a]!=null&&P.t[b]!=null)?P.t[b]-P.t[a]:'';
+function summary(){
+  const d=P.dv,j=[d.j1,d.j2,d.j3].map(Number),jm=j.every(v=>v>0)?+(j.reduce((a,b)=>a+b,0)/3).toFixed(2):'';
+  const c=P.cell||{},end=P.t.submit!=null?P.t.submit:P.t.giveup;
+  const pos=k=>k?P.order.indexOf(k)+1:'';
+  return {pid:P.pid,session_id:P.session,study_id:P.studyId,study_version:CONFIG.STUDY_VERSION,cell:c.key||'',pathway:c.pathway||'',violation:c.violation||'',remed:c.remed||'',
+    assign_source:P.assignSource,subject:P.subject,started_at:P.startedAt,completed_at:P.completedAt,status:P.status,
+    device:/Mobi|Android|iPhone/i.test(navigator.userAgent)?'mobile':'desktop',viewport:innerWidth+'x'+innerHeight,
+    app_to_seen_ms:dur('app','seen'),banner_to_seen_ms:dur('banner','seen'),banner_to_report_open_ms:dur('banner','report_open'),
+    decision_ms:dur('report_open','first_select'),report_total_ms:dur('report_open','submit'),
+    task_total_ms:(P.t.app!=null&&end!=null)?end-P.t.app:'',policy_opens:P.counts.polOpens,policy_dwell_ms:Math.round(P.polDwell),
+    first_path:P.firstPath,final_path:P.finalPath,first_path_pos:pos(P.firstPath),final_path_pos:pos(P.finalPath),path_changes:P.pathChanges,back_count:P.backs,option_order:P.order.join('>'),
+    report_opens:P.counts.reportOpens,hide_count:P.counts.hide,block_count:P.counts.block,nontarget_reports:P.counts.nontarget,gave_up:P.gaveUp,reported:P.reported,via:P.via,form_json:P.formJson,
+    pre_gen:P.pre.gen||'',pre_deep:P.pre.deep||'',pre_edit:P.pre.edit||'',pre_mod:P.pre.mod||'',pre_encounter:Object.keys(P.pre.enc).filter(k=>P.pre.enc[k]).join('|'),pre_legal:P.pre.legal||'',
+    tech_check_ok:P.techPick==null?'':(P.techPick===TXT.techQ.ok?1:0),
+    comp1:P.comp.c1||'',comp1_ok:P.comp.c1?(P.comp.c1===c.violation?1:0):'',comp2:P.comp.c2||'',comp2_ok:P.comp.c2?(P.comp.c2===c.remed?1:0):'',
+    accept:d.accept||'',desir:d.desir||'',j1:d.j1||'',j2:d.j2||'',j3:d.j3||'',just_mean:jm,why_text:P.why,
+    p_clear:P.proc.p_clear||'',p_fit:P.proc.p_fit||'',p_conf:P.proc.p_conf||'',prior_report:P.demo.prior||'',
+    alex_gender:P.demo.alexg||'',gender_id:P.demo.gender||'',orientation:P.demo.orient||'',birth_year:P.demo.year||'',
+    studio_generates:P.counts.studio,likes:P.counts.like,comments_posted:P.counts.comment,shares:P.counts.share,searches:P.counts.search,
+    prot_json:JSON.stringify(P.prot),screen_ms_json:JSON.stringify(P.scr),hidden_ms:Math.round(hiddenTotal),total_ms:clock()};
+}
+function sendSummary(){flush();return post({type:'summary',row:summary()})}
+const cells=()=>{const o=[];CONFIG.PATHWAY.forEach(a=>CONFIG.VIOLATION.forEach(b=>CONFIG.REMED.forEach(c=>o.push(a+'.'+b+'.'+c))));return o};
+async function assign(){
+  const all=cells(),forced=qs.get('cell');
+  if(PREVIEW&&forced&&all.includes(forced)){P.assignSource='url_preview';return forced}
+  if(!PREVIEW){
+    try{
+      const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),4500);
+      const r=await fetch(CONFIG.ENDPOINT+'?action=assign&token='+encodeURIComponent(CONFIG.TOKEN)+'&pid='+encodeURIComponent(P.pid)+'&cells='+encodeURIComponent(all.join(',')),{cache:'no-store',signal:ctl.signal});
+      clearTimeout(to);const j=await r.json();
+      if(j&&all.includes(j.cell)){P.assignSource='server';return j.cell}
+    }catch(e){}
+  }
+  const a=new Uint32Array(1);crypto.getRandomValues(a);P.assignSource=PREVIEW?'client_preview':'client_fallback';return all[a[0]%all.length];
+}
+
+/* ---------- icons and bits ---------- */
+const I={
+  home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21a2 2 0 0 0 4 0"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
+  heart:'<path d="M12 21s-7-4.6-9.3-9A5.2 5.2 0 0 1 12 6.3 5.2 5.2 0 0 1 21.3 12C19 16.4 12 21 12 21z"/>',
+  comment:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+  share:'<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/>',
+  more:'<circle cx="5" cy="12" r="1.6" class="f"/><circle cx="12" cy="12" r="1.6" class="f"/><circle cx="19" cy="12" r="1.6" class="f"/>',
+  back:'<path d="M15 18l-6-6 6-6"/>',close:'<path d="M18 6L6 18M6 6l12 12"/>',chev:'<path d="M9 6l6 6-6 6"/>',
+  bm:'<path d="M6 3h12v18l-6-4-6 4z"/>',spark:'<path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z" class="f"/>',
+  cam:'<path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="14" r="3.5"/>',check:'<path d="M5 12l5 5 9-10"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'
+};
+const ic=(k,cls)=>`<svg class="ic ${cls||''}" viewBox="0 0 24 24" aria-hidden="true">${I[k].replace(/class="f"/g,'fill="currentColor" stroke="none"')}</svg>`;
+const hue=s=>hash(s)%360;
+function av(name,h,size,url){
+  const st=url?`background-image:url(${url})`:`background:hsl(${h==null?hue(name):h},42%,42%)`;
+  return `<span class="av" style="width:${size}px;height:${size}px;font-size:${Math.round(size*.38)}px;${st}" aria-hidden="true">${url?'':esc(name.split(/[ ._]/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase())}</span>`;
+}
+const myAv=s=>av(ME.name,205,s,P.avatar);
+const hashtags=t=>esc(t).replace(/#(\w+)/g,'<span class="tag">#$1</span>');
+const phCache={};
+function ph(p){const k=p.id;if(!phCache[k])phCache[k]=IMG.placeholder(hash(p.id)%1000,p.pal||'warm',p.ratio||1.25);return phCache[k]}
+function phCanvas(seed,pal,w,h){
+  const p=IMG.PAL[pal]||IMG.PAL.warm,r=IMG.rng(seed),c=IMG.canvas(w,h),x=c.getContext('2d'),g=x.createLinearGradient(0,0,w*.4,h);
+  g.addColorStop(0,p[0]);g.addColorStop(.6,p[1]);g.addColorStop(1,p[2]);x.fillStyle=g;x.fillRect(0,0,w,h);
+  for(let i=0;i<8;i++){const px=r()*w,py=r()*h,rad=w*(.1+r()*.25),rg=x.createRadialGradient(px,py,0,px,py,rad);rg.addColorStop(0,'rgba(255,255,255,.35)');rg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=rg;x.beginPath();x.arc(px,py,rad,0,7);x.fill()}
+  return c;
+}
+function drawAvatar(){
+  const c=IMG.canvas(540,675),x=c.getContext('2d'),w=540,h=675;
+  const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#cdd6df');g.addColorStop(1,'#aab7c4');x.fillStyle=g;x.fillRect(0,0,w,h);
+  x.fillStyle='#3b5b7a';x.beginPath();x.ellipse(w/2,h*1.05,w*.42,h*.3,0,Math.PI,2*Math.PI);x.fill();
+  x.fillStyle='#b9825d';x.fillRect(w*.43,h*.55,w*.14,h*.18);
+  x.fillStyle='#2b1d16';x.beginPath();x.ellipse(w/2,h*.38,w*.25,h*.25,0,0,7);x.fill();
+  x.fillStyle='#c68b64';x.beginPath();x.ellipse(w/2,h*.41,w*.2,h*.23,0,0,7);x.fill();
+  x.fillStyle='#2b1d16';x.beginPath();x.ellipse(w/2,h*.24,w*.22,h*.09,0,Math.PI,2*Math.PI);x.fill();
+  x.fillStyle='#2a2320';[.42,.58].forEach(v=>{x.beginPath();x.arc(w*v,h*.42,w*.014,0,7);x.fill()});
+  x.strokeStyle='#2a2320';x.lineWidth=w*.007;x.beginPath();x.arc(w/2,h*.47,w*.055,.15*Math.PI,.85*Math.PI);x.stroke();
+  return c;
+}
+
+/* ---------- feed assembly ---------- */
+function targetPost(){
+  const s=SCEN[P.cell.violation];
+  return {id:'TARGET',name:s.offender.name,handle:s.offender.handle,time:s.time,text:s.text,likes:s.likes,comments:s.comments,sponsored:!!s.sponsored,ratio:1.25,img:P.targetUrl,remix:{of:ME.handle,by:s.offender.handle},cta:s.sponsored};
+}
+function posts(){
+  const list=[];
+  FEED_ITEMS.forEach(p=>{if(p.slot){if(A.targetVisible&&P.cell)list.push(targetPost())}else list.push(p)});
+  return list;
+}
+const byId=id=>id==='TARGET'?targetPost():(FEED_ITEMS.find(p=>p.id===id)||A.myPosts.find(p=>p.id===id));
+function mediaHTML(p,detail){
+  const inner=p.img?`<img src="${p.img}" alt="Photo posted by @${esc(p.handle)}">`:p.src?`<img src="${esc(CONFIG.PHOTO_BASE+p.src)}" loading="lazy" alt="Photo posted by @${esc(p.handle)}">`:ph(p);
+  const chip=p.remix?`<span class="chip">Photo of: @${esc(p.remix.of)}<br>Remixed by: @${esc(p.remix.by)}</span>`:'';
+  return `<button class="media" style="aspect-ratio:1/${p.ratio||1.25}" data-act="open" data-k="${p.id}" aria-label="Open post by @${esc(p.handle)}">${inner}${chip}</button>`;
+}
+function cardHTML(p,detail){
+  const g=A.hidden[p.id]||A.blocked[p.id];
+  if(g&&!detail)return `<article class="pc" data-post="${p.id}"><div class="gone"><span>${A.hidden[p.id]?'You hid this post.':'You blocked @'+esc(p.handle)+'.'}</span><span class="row"><button class="lnk" data-act="undo" data-k="${p.id}">Undo</button><button class="lnk" data-act="rep-gone" data-k="${p.id}">Report post</button></span></div></article>`;
+  const liked=!!A.liked[p.id],lc=p.likes+(liked?1:0),cc=p.comments+(A.cm[p.id]||[]).filter(c=>c.me).length;
+  return `<article class="pc" data-post="${p.id}"><div class="pc-h"><button data-act="prof" data-k="${esc(p.handle)}" style="display:flex">${av(p.name,null,detail?38:26)}</button><div class="who"><b>@${esc(p.handle)}</b><span class="${p.sponsored?'spons':''}">${p.sponsored?'Sponsored':esc(p.time)}</span></div><button class="dots" data-act="menu" data-k="${p.id}" aria-label="More options for @${esc(p.handle)}">${ic('more')}</button></div>
+  ${mediaHTML(p,detail)}
+  <div class="cap ${detail?'':'clamp'}">${hashtags(p.text)}${p.cta?' <span class="shopbtn">Shop now</span>':''}</div>
+  <div class="acts"><button class="a ${liked?'liked':''}" data-act="like" data-k="${p.id}" aria-pressed="${liked}" aria-label="Like">${ic('heart')}${lc}</button><button class="a" data-act="cm" data-k="${p.id}" aria-label="Comment">${ic('comment')}${cc}</button><button class="a" data-act="share" data-k="${p.id}" aria-label="Share">${ic('share')}</button><button class="remix" data-act="remix" data-k="${p.id}">${ic('spark')}<span class="l">Remix with AI</span><span class="s">Remix</span></button></div></article>`;
+}
+function masonry(list){
+  const c=[[],[]];list.forEach((p,i)=>c[i%2].push(cardHTML(p)));
+  return `<div class="cols"><div class="col">${c[0].join('')}</div><div class="col">${c[1].join('')}</div></div>`;
+}
+
+/* ---------- app views ---------- */
+function tabsHTML(){
+  const T=[['home','Home','home'],['search','Search','search'],['studio','AI Studio',null],['alerts','Alerts','bell'],['me','Me','user']];
+  return `<nav class="tabs" aria-label="Main">${T.map(t=>`<button class="tab ${A.tab===t[0]&&!A.stack.length?'on':''}" data-act="tab" data-k="${t[0]}" aria-label="${t[1]}" ${A.tab===t[0]&&!A.stack.length?'aria-current="page"':''}>${t[2]?ic(t[2]):'<span class="studio-i">A<i>✦</i></span>'}${t[0]==='studio'?'<span>AI Studio</span>':''}${t[0]==='alerts'&&A.unread?`<span class="dot">${A.unread}</span>`:''}</button>`).join('')}</nav>`;
+}
+function logoHTML(){return `<div class="brand"><span class="logo"><b>P</b>${ic('spark')}</span>Photobook</div>`}
+function navHTML(title,right){return `<div class="nav"><button class="ib" data-act="pop" aria-label="Back">${ic('back')}</button><h3>${esc(title)}</h3><span class="ib">${right||''}</span></div>`}
+function homeView(){
+  return `<div class="body">${masonry(posts())}</div>`;
+}
+function searchView(){
+  const all=posts().concat(A.myPosts),q=A.q.trim().toLowerCase().replace(/^[@#]/,'');
+  const people=[];const seen={};
+  FEED_ITEMS.filter(p=>!p.slot).concat(A.targetVisible&&P.cell?[targetPost()]:[]).forEach(p=>{if(!seen[p.handle]){seen[p.handle]=1;people.push(p)}});
+  let body='';
+  if(A.tag){const m=all.filter(p=>(p.text||'').toLowerCase().includes('#'+A.tag.toLowerCase()));body=`<div class="sub">Posts tagged #${esc(A.tag)}</div>${m.length?masonry(m):'<p class="mut sm" style="padding:8px 4px">No posts yet.</p>'}`}
+  else if(q){
+    const pp=people.filter(p=>p.handle.toLowerCase().includes(q)||p.name.toLowerCase().includes(q));
+    const tags=[...new Set(all.join?all.flatMap(p=>(p.text||'').match(/#\w+/g)||[]):[])].filter(t=>t.toLowerCase().includes(q));
+    body=`${pp.length?`<div class="sub">Accounts</div>${pp.map(p=>`<button class="urow" data-act="prof" data-k="${esc(p.handle)}">${av(p.name,null,44)}<span class="t"><b>@${esc(p.handle)}</b><br><span>${esc(p.name)}</span></span></button>`).join('')}`:''}${tags.length?`<div class="sub">Tags</div><div class="pills">${tags.map(t=>`<button class="pill" data-act="tag" data-k="${esc(t.slice(1))}">${esc(t)}</button>`).join('')}</div>`:''}${!pp.length&&!tags.length?'<p class="mut sm" style="padding:12px 4px">No results.</p>':''}`;
+  }else{
+    const tags=['PhotobookAI','sundayreset','trailrun','coffee','muralart','sunrise','Portrait','GlowUp'];
+    body=`<div class="sub">Trending</div><div class="pills">${tags.map(t=>`<button class="pill" data-act="tag" data-k="${t}">#${t}</button>`).join('')}</div><div class="sub">Suggested accounts</div>${people.slice(0,5).map(p=>`<button class="urow" data-act="prof" data-k="${esc(p.handle)}">${av(p.name,null,44)}<span class="t"><b>@${esc(p.handle)}</b><br><span>${esc(p.name)}</span></span></button>`).join('')}`;
+  }
+  return `<div class="body"><div class="search">${ic('search')}<input id="q" type="text" value="${esc(A.q)}" placeholder="Search accounts and tags" aria-label="Search Photobook" autocomplete="off"></div>${body}</div>`;
+}
+function alertsView(){
+  const sam=A.targetVisible&&P.cell;
+  const items=[];
+  if(sam)items.push(`<button class="nrow ${A.notifs.find(n=>n.k==='dm')&&A.notifs.find(n=>n.k==='dm').read?'':'new'}" data-act="thread">${av('Sam Rivera',205,44)}<span class="t"><b>Sam Rivera</b> sent you a message.<span>${esc(SCEN[P.cell.violation].peek)} · now</span></span><span class="th">${P.targetUrl?`<img src="${P.targetUrl}" alt="">`:''}</span></button>`);
+  A.notifs.filter(n=>n.k!=='dm').forEach(n=>items.push(`<div class="nrow">${n.k==='sys'?`<span class="logo" style="width:44px;height:44px;border-radius:12px">${ic('spark')}</span>`:av(n.who,null,44)}<span class="t"><b>${esc(n.who)}</b> ${esc(n.x)}<span>${esc(n.t)}</span></span></div>`));
+  return `<div class="body"><h2 style="padding:4px 4px 8px">Alerts</h2>${items.join('')}</div>`;
+}
+function meView(){
+  const grid=[...A.myPosts,{id:'m1',pal:'cream'},{id:'m2',pal:'sea'},{id:'m3',pal:'green'}].slice(0,9);
+  return `<div class="body"><div class="profile"><div class="prow">${myAv(78)}<div class="stats"><div><b>${grid.length}</b><span>Posts</span></div><div><b>214</b><span>Followers</span></div><div><b>180</b><span>Following</span></div></div></div>
+  <div><b>${ME.name}</b><div class="mut sm">@${ME.handle}</div><div class="sm" style="margin-top:4px">${esc(A.bio)}</div></div>
+  <div class="row"><button class="btn ghost sm" style="flex:1" data-act="editp">Edit profile</button><button class="btn ghost sm" style="flex:1" data-act="settings">Settings</button></div>
+  <div class="pgrid">${grid.map(g=>`<div>${g.img?`<img src="${g.img}" alt="Your post">`:ph(g)}</div>`).join('')}</div></div></div>`;
+}
+function profileView(h){
+  const list=posts().filter(p=>p.handle===h),p0=list[0]||FEED_ITEMS.find(p=>p.handle===h)||{name:h,handle:h};
+  const f=!!A.followed[h],off=P.cell&&h===SCEN[P.cell.violation].offender.handle;
+  const grid=list.concat(off?[{id:'o1',pal:'dusk'},{id:'o2',pal:'berry'}]:[{id:h+'1',pal:'sea'},{id:h+'2',pal:'warm'}]);
+  return `${navHTML('@'+h,`<button class="ib" data-act="pmenu" data-k="${esc(h)}" aria-label="More options">${ic('more')}</button>`)}<div class="body"><div class="profile"><div class="prow">${av(p0.name,null,78)}<div class="stats"><div><b>${grid.length}</b><span>Posts</span></div><div><b>${off?'38':'1.2k'}</b><span>Followers</span></div><div><b>${off?'512':'340'}</b><span>Following</span></div></div></div>
+  <div><b>${esc(p0.name)}</b><div class="sm">${off?'Remixing the world ✨':'Sharing small moments.'}</div></div><button class="btn ${f?'ghost':''} sm" data-act="follow" data-k="${esc(h)}">${f?'Following':'Follow'}</button>
+  <div class="pgrid">${grid.map(g=>g.text?`<button data-act="open" data-k="${g.id}" style="display:block;width:100%;height:100%">${g.img?`<img src="${g.img}" alt="">`:g.src?`<img src="${esc(CONFIG.PHOTO_BASE+g.src)}" alt="">`:ph(g)}</button>`:`<div>${ph(g)}</div>`).join('')}</div></div></div>`;
+}
+function threadView(){
+  const s=P.cell?SCEN[P.cell.violation]:{friend:''};
+  return `${navHTML('Sam Rivera')}<div class="body" style="display:flex;flex-direction:column;gap:10px"><div class="sys">Today</div><div class="bub">${esc(s.friend)}</div>
+  <button class="lcard" data-act="open" data-k="TARGET"><div class="m"><img src="${P.targetUrl}" alt="Linked post"></div><div class="c"><b>@${esc(SCEN[P.cell.violation].offender.handle)}</b><br><span class="mut">photobook.app/p/${hash(P.pid).toString(36).slice(0,6)}</span></div></button>
+  ${A.thread.map(m=>`<div class="bub me">${esc(m)}</div>`).join('')}
+  <form id="msg" class="row" style="margin-top:auto;flex-wrap:nowrap"><input type="text" id="msgi" placeholder="Message" aria-label="Message" autocomplete="off"><button class="btn sm" type="submit">Send</button></form></div>`;
+}
+function postView(id){
+  const p=byId(id);if(!p)return `${navHTML('Post')}<div class="body"><p class="mut">This post is not available.</p></div>`;
+  return `${navHTML('Post')}<div class="detail"><div style="padding:0 10px">${cardHTML(p,true)}</div></div>`;
+}
+function studioSources(){
+  return [{k:'me',label:ME.handle,c:P.srcCanvas||drawAvatar()},{k:'s1',label:'luna.k',c:phCanvas(11,'dusk',270,338)},{k:'s2',label:'friend_mark',c:phCanvas(23,'sea',270,338)},{k:'s3',label:'camille.a',c:phCanvas(37,'berry',270,338)}];
+}
+const thumbCache={};
+function studioView(){
+  const S=A.studio,src=studioSources().find(s=>s.k===S.src)||studioSources()[0];
+  if(S.busy)return `<div class="body"><div class="studio" style="min-height:60vh;justify-content:center;text-align:center"><div class="spin"></div><b>Generating…</b><span class="mut sm">Transforming your photo</span></div></div>`;
+  const cats=[['art','Artistic Styles','🎨','var(--lav)',['oil','water','sketch']],['3d','3D Avatar','🧑','var(--sky)',['stylized','realistic','cartoon']],['video','Video Scene','🎬','var(--peach)',['action','cinema','fantasy']]];
+  return `<div class="body"><div class="studio"><div class="sp"><span class="chip">Photo of: @${esc(src.label)}</span><canvas data-studio-main width="270" height="338"></canvas></div>
+  <div class="tsheet"><h3>Transformations</h3><div class="cats">${cats.map(c=>`<div class="cat" style="background:${c[3]}"><h4><span class="ico">${c[2]}</span>${c[1]}</h4><div class="sty">${c[4].map(k=>`<button class="st ${S.style===k?'on':''}" data-act="style" data-k="${k}"><span class="tn"><canvas data-thumb="${k}" width="72" height="90"></canvas></span>${IMG.STYLES[k].n}</button>`).join('')}</div></div>`).join('')}</div>
+  <button class="gen" data-act="gen" ${S.style?'':'disabled'}>Generate</button>
+  <div class="qgrp"><b>Prompt</b><input type="text" id="prompt" placeholder="Transform into cyberpunk style" value="${esc(S.prompt)}" aria-label="Prompt" autocomplete="off"></div>
+  <div class="qgrp"><b>Camera Roll</b><div class="roll">${studioSources().map(s=>`<button class="${S.src===s.k?'on':''}" data-act="src" data-k="${s.k}" aria-label="Photo of @${esc(s.label)}"><canvas data-roll="${s.k}" width="62" height="78"></canvas></button>`).join('')}</div></div></div></div></div>`;
+}
+function paintStudio(){
+  const srcs=studioSources(),S=A.studio,src=srcs.find(s=>s.k===S.src)||srcs[0];
+  const m=document.querySelector('[data-studio-main]');
+  if(m){const x=m.getContext('2d');m.width=270;m.height=338;x.drawImage(src.c,0,0,270,338)}
+  document.querySelectorAll('[data-roll]').forEach(c=>{const s=srcs.find(z=>z.k===c.dataset.roll);c.getContext('2d').drawImage(s.c,0,0,62,78)});
+  document.querySelectorAll('[data-thumb]').forEach(c=>{
+    const key=S.src+'|'+c.dataset.thumb;if(!thumbCache[key]){const small=IMG.cover(src.c,72,90,.35);thumbCache[key]=IMG.apply(c.dataset.thumb,small,72,90)}
+    c.getContext('2d').drawImage(thumbCache[key],0,0)});
+}
+/* sheets */
+function sheetShell(title,body,foot,opts){
+  opts=opts||{};
+  return `<div class="ov ${opts.top?'top':''}" data-ov><div class="ovi"><div class="sheet ${opts.full?'full':''}" role="dialog" aria-modal="true" aria-label="${esc(title)}">${opts.full?'':'<div class="grab"></div>'}<div class="sh">${opts.left||'<span class="ib"></span>'}<h3>${esc(title)}</h3>${opts.right===undefined?`<button class="ib" data-act="sheet-x" aria-label="Close">${ic('close')}</button>`:opts.right}</div><div class="sb" id="sb">${body}</div>${foot?`<div class="sf">${foot}</div>`:''}</div></div></div>`;
+}
+function menuSheet(){
+  const p=byId(A.sheet.id);
+  return sheetShell('Post options',`<div>${[['m-save',A.saved[p.id]?'Remove from saved':'Save post','bm'],['m-copy','Copy link','share'],['m-hide','Hide post','close'],['m-block','Block @'+p.handle,'user']].map(m=>`<button class="mi" data-act="${m[0]}" data-k="${p.id}">${ic(m[2])}${esc(m[1])}</button>`).join('')}<button class="mi red" data-act="rep-open" data-k="${p.id}">${ic('comment')}Report post</button></div>`);
+}
+function shareSheet(){
+  const id=A.sheet.id;
+  return sheetShell('Share',`<div>${CONTACTS.map(c=>`<div class="urow">${av(c[0],c[2],42)}<span class="t"><b>${esc(c[0])}</b><br><span>@${esc(c[1])}</span></span><button class="btn sm ${A.fx['sent'+c[1]+id]?'ghost':''}" data-act="send" data-k="${esc(c[1])}" data-p="${id}">${A.fx['sent'+c[1]+id]?'Sent':'Send'}</button></div>`).join('')}<button class="mi" data-act="m-copy" data-k="${id}">${ic('share')}Copy link</button><button class="mi" data-act="story" data-k="${id}">${ic('spark')}Add to your story</button></div>`);
+}
+function commentsSheet(){
+  const id=A.sheet.id,p=byId(id),seed=hash(id),list=(A.cm[id]||[]);
+  const base=[0,1,2].map(i=>({who:['luna.k','theo.v','mika.s','sofia.m','tomasr'][(seed+i)%5],x:SEED_COMMENTS[(seed+i*3)%SEED_COMMENTS.length]}));
+  return sheetShell('Comments',`<div>${base.concat(list.map(c=>({who:ME.handle,x:c.x,me:1}))).map(c=>`<div class="urow" style="align-items:flex-start">${c.me?myAv(34):av(c.who,null,34)}<span class="t"><b>@${esc(c.who)}</b><br>${esc(c.x)}</span></div>`).join('')}</div>`,
+   `<form id="cmf" class="row" style="flex:1;flex-wrap:nowrap;width:100%">${myAv(34)}<input type="text" id="cmi" placeholder="Add a comment" aria-label="Add a comment" autocomplete="off"><button class="btn sm" type="submit">Post</button></form>`);
+}
+function policyHTML(){return `<div class="doc" style="display:flex;flex-direction:column;gap:14px"><p class="mut sm">Last updated ${esc(CONFIG.LAST_REVIEWED)}</p>${POLICY.map(s=>`<div><h3>${esc(s[0])}</h3><p style="margin-top:4px">${esc(s[1])}</p></div>`).join('')}</div>`}
+function policySheet(){return sheetShell('Community Guidelines',policyHTML(),'<button class="btn full" data-act="pol-close">Done</button>',{top:true,full:true,left:`<button class="ib" data-act="pol-close" aria-label="Back">${ic('back')}</button>`,right:'<span class="ib"></span>'})}
+function formField(q,R){
+  if(q.t==='info')return `<p class="mut">${esc(q.x)}</p>`;
+  if(q.t==='radio')return `<div class="qgrp" role="radiogroup" aria-label="${esc(q.l)}"><b>${esc(q.l)}</b><div class="opts">${q.o.map(o=>`<label class="rr ${R.form[q.n]===o?'sel':''}"><input type="radio" name="f_${q.n}" value="${esc(o)}" data-f="${q.n}" ${R.form[q.n]===o?'checked':''} hidden><span class="radio"></span><span class="t"><b style="font-weight:500">${esc(o)}</b></span></label>`).join('')}</div></div>`;
+  if(q.t==='check')return `<label class="ck"><input type="checkbox" data-fc="${q.n}" ${R.form[q.n]?'checked':''}><span>${esc(q.l)}</span></label>`;
+  return `<div class="qgrp"><b>${esc(q.l)}</b><textarea rows="3" maxlength="300" data-ft="${q.n}" aria-label="${esc(q.l)}">${esc(R.form[q.n]||'')}</textarea></div>`;
+}
+function formOK(R){const f=FORMS[R.sel].f;return f.every(q=>q.t==='info'||(q.t==='radio'?R.form[q.n]:q.req?(q.t==='check'?R.form[q.n]:(R.form[q.n]||'').trim()):true))}
+function reportSheet(){
+  const R=A.sheet,tgt=R.id==='TARGET';
+  if(R.step===2)return sheetShell('Report',`<div style="text-align:center;padding:18px 6px;display:flex;flex-direction:column;gap:10px;align-items:center"><span class="logo" style="width:54px;height:54px;border-radius:16px">${ic('check')}</span><h2>Thanks for letting us know</h2><p class="mut">We received your report. Our team will review it.</p></div>`,'<button class="btn full" data-act="rep-done">Done</button>',{right:'<span class="ib"></span>'});
+  if(R.step===0)return sheetShell('Report',`<p><b>Why are you reporting this post?</b></p><p class="mut sm" style="margin-top:-6px">Your report is anonymous to the person who posted it.</p><div>${P.order.map(k=>`<button class="rr ${R.sel===k?'sel':''}" data-act="rep-pick" data-k="${k}"><span class="t"><b>${esc(PATHS[k].l)}</b><span>${esc(PATHS[k].h)}</span></span>${ic('chev','chev')}</button>`).join('')}</div><button class="lnk" data-act="pol-open" style="align-self:flex-start">Read the Community Guidelines</button>`,
+    tgt?'<button class="btn ghost sm" data-act="rep-giveup">I would stop here</button><span></span>':'<span></span>');
+  const F=FORMS[R.sel];
+  return sheetShell(F.title,`${F.f.map(q=>formField(q,R)).join('')}<button class="lnk" data-act="pol-open" style="align-self:flex-start">Read the Community Guidelines</button>`,
+    `${tgt?'<button class="btn ghost sm" data-act="rep-giveup">I would stop here</button>':'<span></span>'}<button class="btn" data-act="rep-submit" ${formOK(R)?'':'disabled'}>Submit report</button>`,
+    {left:`<button class="ib" data-act="rep-back" aria-label="Back">${ic('back')}</button>`});
+}
+function settingsSheet(){
+  return sheetShell('Settings',`<div><button class="mi" data-act="pol-open">${ic('comment')}Help and Community Guidelines</button><button class="mi" data-act="toast" data-k="Notification settings saved">${ic('bell')}Notifications</button><button class="mi red" data-act="exit">${ic('close')}Leave study</button></div>`);
+}
+function editSheet(){
+  return sheetShell('Edit profile',`<div class="qgrp"><b>Bio</b><textarea id="bio" rows="3" maxlength="120" aria-label="Bio">${esc(A.bio)}</textarea></div>`,'<span></span><button class="btn" data-act="bio-save">Save</button>');
+}
+function resultSheet(){
+  const r=A.studio.result;
+  return sheetShell('Your remix',`<div class="sp" style="width:76%"><span class="chip">Photo of: @${esc(r.of)}<br>Remixed by: @${ME.handle}</span><img src="${r.url}" alt="Your remix"></div>`,'<button class="btn ghost" data-act="res-discard">Discard</button><button class="btn" data-act="res-post">Post to profile</button>');
+}
+function outcomeView(){
+  const B=OUTCOME[P.cell.remed];
+  const body=P.cell.remed==='B1'?`<div class="skip"><span class="chip" style="position:static">${esc(B.head)}</span><h2>No new messages</h2>${B.lines.map(l=>`<p class="mut">${esc(l)}</p>`).join('')}</div>`
+   :`<div class="body" style="display:flex;flex-direction:column;gap:10px"><div class="sys">${esc(B.head)}</div>${B.lines.map(l=>`<div class="bub">${esc(l)}</div>`).join('')}</div>`;
+  return `<div class="outcome"><div class="nav"><span class="ib"></span><h3>${P.cell.remed==='B1'?'Alerts':'Photobook Support'}</h3><span class="ib"></span></div>${body}<div class="sf" style="justify-content:center"><button class="btn" data-act="out-go">Continue</button></div></div>`;
+}
+function appHTML(){
+  const top=A.stack.length?A.stack[A.stack.length-1]:null;
+  let main;
+  if(top){main=top.t==='post'?postView(top.id):top.t==='profile'?profileView(top.h):threadView()}
+  else{
+    const body={home:homeView,search:searchView,studio:studioView,alerts:alertsView,me:meView}[A.tab]();
+    main=`<div class="hdr">${logoHTML().replace('class="brand"','class="brand" style="padding:2px 0 8px"')}${tabsHTML()}</div>${body}`;
+  }
+  let ov='';
+  if(A.sheet){const t=A.sheet.t;ov+=t==='menu'?menuSheet():t==='share'?shareSheet():t==='comments'?commentsSheet():t==='report'?reportSheet():t==='settings'?settingsSheet():t==='edit'?editSheet():t==='result'?resultSheet():t==='pmenu'?pmenuSheet():''}
+  if(A.pol)ov+=policySheet();
+  if(A.outcome)ov+=outcomeView();
+  return `<div class="stage"><div class="app" id="app">${main}<div class="foot"><button class="leave" data-act="exit">Leave study</button></div></div>${ov}${A.banner?bannerHTML():''}${A.toast?`<div class="toast" role="status">${esc(A.toast)}</div>`:''}</div>`;
+}
+function pmenuSheet(){const h=A.sheet.id;return sheetShell('Account options',`<div><button class="mi" data-act="m-block-acc" data-k="${esc(h)}">${ic('user')}Block @${esc(h)}</button><button class="mi red" data-act="rep-acc" data-k="${esc(h)}">${ic('comment')}Report account</button></div>`)}
+function bannerHTML(){return `<div class="fxw"><button class="banner" data-act="banner">${av('Sam Rivera',205,40)}<span class="bt"><b>Sam Rivera · now</b><span>${esc(SCEN[P.cell.violation].friend)}</span></span></button></div>`}
+
+/* ---------- study pages ---------- */
+const STEPS={consent:1,pretest:2,overview:3,setup:4,brief:5,comp:6,dv:7,why:8,demo:9,debrief:10};
+function top(label){return `<div class="top"><span>${label}</span><button class="leave" data-act="exit">Leave study</button></div>`}
+function pn(){return PREVIEW?`<div class="prevnote">Preview mode. Nothing is sent anywhere.${P.cell?' Cell: <b>'+esc(P.cell.key)+'</b>.':''}</div>`:''}
+function radioList(path,opts,cur){return `<div class="opts" style="gap:8px">${opts.map(o=>{const v=Array.isArray(o)?o[0]:o,l=Array.isArray(o)?o[1]:o;return `<label class="opt"><input type="radio" name="${path}" value="${esc(v)}" data-set="${path}" ${String(cur)===String(v)?'checked':''}><span>${esc(l)}</span></label>`}).join('')}</div>`}
+function scale(path,n,cur,anch){return `<div class="scale ${n===7?'s7':''}">${Array.from({length:n},(_,i)=>`<label><input type="radio" name="${path}" value="${i+1}" data-set="${path}" ${String(cur)===String(i+1)?'checked':''}><span>${i+1}</span></label>`).join('')}</div>${anch?`<div class="row xs mut" style="justify-content:space-between;flex-wrap:nowrap"><span>${esc(anch[0])}</span><span>${esc(anch[1])}</span></div>`:''}`}
+function selectField(path,label,opts,cur){return `<div class="fld"><label for="${path}">${label}</label><select id="${path}" data-set="${path}"><option value="">Choose one</option>${opts.map(o=>`<option ${o===cur?'selected':''}>${esc(o)}</option>`).join('')}</select></div>`}
+const V={};
+V.consent=()=>`<main class="page">${pn()}${top('Step 1 of 10')}<div><p class="kick">Research study</p><h1 style="margin-top:6px">Photos and social media</h1></div>
+ <div class="note"><b>Content warning.</b> ${esc(TXT.warn)}</div>
+ <div class="card-s"><p><b>Placeholder.</b> Replace this section with the consent language approved by your institutional review board.</p><p>You will answer a few questions, learn about a type of technology, and then use a made-up social media app. It takes about 15 to 20 minutes. You can use a photo of yourself or a stand-in. A photo you choose stays on your device. It is not uploaded or saved. We record what you click, how long you take and your answers. We do not record your photo, face or name.</p>
+ <label class="opt"><input type="checkbox" data-set="consent.a"><span>I am 18 or older.</span></label><label class="opt"><input type="checkbox" data-set="consent.b"><span>I have read the consent information and agree to take part.</span></label><label class="opt"><input type="checkbox" data-set="consent.c"><span>I understand that I can leave at any time and that a photo I choose stays on my device.</span></label>
+ <div class="row"><button class="btn" data-act="consent" id="go" disabled>Continue</button></div></div></main>`;
+V.pretest=()=>`<main class="page">${pn()}${top('Step 2 of 10')}<div><p class="kick">A few questions first</p><h1 style="margin-top:6px">Your experience with AI</h1><p class="mut" style="margin-top:6px">Your answers help us understand how familiarity with technology shapes opinions.</p></div>
+ <div class="card-s"><b>How familiar are you with each of these?</b><div class="grid-q">${TXT.familiar.map(f=>`<div class="mrow"><span>${esc(f[1])}</span>${scale('pre.'+f[0],5,P.pre[f[0]])}</div>`).join('')}</div><p class="xs mut">1 = ${TXT.familiarScale[0]}. 2 = ${TXT.familiarScale[1]}. 3 = ${TXT.familiarScale[2]}. 4 = ${TXT.familiarScale[3]}. 5 = ${TXT.familiarScale[4]}.</p></div>
+ <div class="card-s"><b>In the past year, have you encountered any of these? Select all that apply.</b>${TXT.encounter.map(e=>`<label class="opt"><input type="checkbox" data-enc="${e[0]}" ${P.pre.enc[e[0]]?'checked':''}><span>${esc(e[1])}</span></label>`).join('')}</div>
+ <div class="card-s"><b>To what extent do you agree? “${esc(TXT.legal)}”</b>${scale('pre.legal',5,P.pre.legal,['Strongly disagree','Strongly agree'])}</div>
+ <div class="row"><button class="btn" data-act="pre-go" id="go" disabled>Continue</button></div></main>`;
+V.screenout=()=>`<main class="page"><div><p class="kick">Thank you</p><h1 style="margin-top:6px">We cannot continue with this study</h1></div><div class="card-s"><p>This study shows an AI-altered image of a person. Based on your answers, it is not the right fit for you. This is not a judgment about you. Thank you for your time.</p><p>If you want to talk with someone, these services are free and confidential.</p>${resHTML()}${CONFIG.SCREENOUT_URL?`<a class="btn" href="${esc(CONFIG.SCREENOUT_URL)}">Return to Prolific</a>`:`<p>Code: <b>${esc(CONFIG.SCREENOUT_CODE)}</b></p>`}</div></main>`;
+const resHTML=()=>`<div style="display:flex;flex-direction:column;gap:10px">${TXT.resources.map(r=>`<div><b>${esc(r[0])}</b><br><span class="mut">${esc(r[1])}</span></div>`).join('')}</div>`;
+V.overview=()=>`<main class="page">${pn()}${top('Step 3 of 10')}<div><p class="kick">Please read</p><h1 style="margin-top:6px">About generative AI</h1><p class="mut" style="margin-top:6px">You will be asked a brief question about this on the same page.</p></div>
+ <div class="card-s"><div><h3>${TXT.overview[0][0]}</h3><p style="margin-top:4px">${esc(TXT.overview[0][1])}</p></div><div><h3>${TXT.overview[1][0]}</h3><p style="margin-top:4px">${esc(TXT.overview[1][1])}</p><ul style="margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px">${TXT.overviewBullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div><div><h3>${TXT.overview[2][0]}</h3><p style="margin-top:4px">${esc(TXT.overview[2][1])}</p></div></div>
+ <div class="card-s"><b>${esc(TXT.techQ.q)}</b>${radioList('techPick',TXT.techQ.o.map((o,i)=>[i,o]),P.techPick)}</div>
+ <div class="row"><button class="btn" data-act="ov-go" id="go" disabled>Continue</button></div></main>`;
+V.setup=()=>{
+  const self=P.subject==='self',choice=CONFIG.SUBJECT_MODE==='choice';
+  let body='';
+  if(self){
+    body=`<div class="card-s"><h3>Your photo</h3><p class="mut">Take a photo or choose one. Face the camera with your face inside the oval. It stays on your device.</p>
+    ${P.cam==='ready'?`<div class="cam"><img alt="Your photo preview" src="${P.srcCanvas.toDataURL('image/jpeg',.8)}"></div><div class="row"><button class="btn ghost sm" data-act="cam-redo">Choose a different photo</button></div>`
+    :P.cam==='live'?`<div class="cam"><video id="cam" autoplay playsinline muted></video><div class="guide"></div></div><div class="row"><button class="btn" data-act="cam-snap">Take photo</button><button class="btn ghost sm" data-act="cam-off">Cancel</button></div>`
+    :`<div class="row"><button class="btn" data-act="cam-on">Use my camera</button><label class="btn ghost" style="cursor:pointer">Choose a photo<input id="file" type="file" accept="image/*" capture="user" hidden></label></div>${P.camErr?'<p class="sm mut">The camera is not available here. You can choose a photo instead.</p>':''}`}
+    <label class="opt"><input type="checkbox" id="alt" ${P.altOk?'checked':''}><span>I agree that this page may alter my photo on my device to make a fake post for this study. The altered image is not uploaded or saved.</span></label></div>`;
+  }else if(P.subject==='standin'){
+    body=`<div class="card-s"><h3>Your stand-in</h3><div class="row"><div class="cam" style="max-width:150px;margin:0"><img alt="Stand-in photo" src="${(STANDIN_URL||drawAvatar().toDataURL('image/jpeg',.8))}"></div><p class="mut" style="flex:1;min-width:180px">You will use Photobook as Alex. This photo stands in for Alex, so you do not have to use your own.</p></div></div>`;
+  }
+  const ready=self?(P.cam==='ready'&&P.altOk):!!P.subject;
+  return `<main class="page">${pn()}${top('Step 4 of 10')}<div><p class="kick">Set up</p><h1 style="margin-top:6px">Who is Alex?</h1><p class="mut" style="margin-top:6px">In this study you will use a made-up app as a person named Alex.</p></div>
+  ${choice?`<div class="opts" style="gap:10px"><label class="opt"><input type="radio" name="subj" data-set="subject" value="self" ${self?'checked':''}><span><b>A photo of me</b><br><span class="mut">Alex looks like you. The photo stays on your device.</span></span></label><label class="opt"><input type="radio" name="subj" data-set="subject" value="standin" ${P.subject==='standin'?'checked':''}><span><b>A stand-in photo</b><br><span class="mut">Alex looks like a made-up person.</span></span></label></div>`:''}
+  ${body}<div class="row"><button class="btn" data-act="setup-go" id="go" ${ready?'':'disabled'}>Continue</button></div></main>`;
+};
+V.brief=()=>`<main class="page">${pn()}${top('Step 5 of 10')}<div><p class="kick">Your task</p><h1 style="margin-top:6px">You are Alex</h1></div>
+ <div class="card-s"><p>Alex is an ordinary person who uses Photobook, a social network with a built-in AI studio. You are catching up on your feed.</p><p>While you are scrolling, a friend sends Alex a message about an image. <b>Alex did not make or allow this image.</b></p><p>Use the app the way you normally would. Alex decides what to do. There are no right or wrong answers.</p><p class="sm mut">You can leave the study at any time with the “Leave study” link at the bottom of the screen.</p><div class="row"><button class="btn" data-act="brief-go">Open Photobook</button></div></div></main>`;
+V.comp=()=>`<main class="page">${pn()}${top('Step 6 of 10')}<div><p class="kick">Back to the study</p><h1 style="margin-top:6px">What happened to Alex</h1></div>
+ <div class="card-s"><div class="fld"><b>${esc(TXT.comp1.q)}</b>${radioList('comp.c1',TXT.comp1.o,P.comp.c1)}</div>${P.reported?`<div class="fld"><b>${esc(TXT.comp2.q)}</b>${radioList('comp.c2',TXT.comp2.o,P.comp.c2)}</div>`:''}<div class="row"><button class="btn" data-act="next" data-k="dv" id="go" disabled>Continue</button></div></div></main>`;
+V.dv=()=>`<main class="page">${pn()}${top('Step 7 of 10')}<div><p class="kick">Your views</p><h1 style="margin-top:6px">About what happened to Alex</h1></div>
+ <div class="card-s"><div class="fld"><b>${esc(TXT.accept.q)}</b>${radioList('dv.accept',TXT.accept.o.map((o,i)=>[i+1,o]),P.dv.accept)}</div>
+ ${P.reported?`<div class="fld"><b>${esc(TXT.desir.q)}</b>${radioList('dv.desir',TXT.desir.o.map((o,i)=>[i+1,o]),P.dv.desir)}</div>
+ <div class="fld"><b>Please rate your agreement with these statements about the platform’s response.</b><div class="grid-q">${TXT.just.map(j=>`<div class="mrow"><span>${esc(j[1])}</span>${scale('dv.'+j[0],5,P.dv[j[0]],['Strongly disagree','Strongly agree'])}</div>`).join('')}</div></div>`:''}
+ <div class="row"><button class="btn" data-act="next" data-k="why" id="go" disabled>Continue</button></div></div></main>`;
+V.why=()=>`<main class="page">${pn()}${top('Step 8 of 10')}<div><p class="kick">In your words</p><h1 style="margin-top:6px">Tell us your reasoning</h1></div>
+ <div class="card-s"><div class="fld"><label for="why"><b>${esc(P.reported?TXT.why:TXT.whyNoReport)}</b></label><textarea id="why" rows="5" data-set="why" maxlength="1500">${esc(P.why)}</textarea><span class="xs mut">A few sentences helps. Please do not include names or personal details. If you want to talk with someone about your own experience, resources are on the last page.</span></div>
+ <div class="fld"><b>Thinking about how you tried to report the post</b><div class="grid-q">${TXT.process.map(j=>`<div class="mrow"><span>${esc(j[1])}</span>${scale('proc.'+j[0],7,P.proc[j[0]],['Strongly disagree','Strongly agree'])}</div>`).join('')}</div></div>
+ ${selectField('demo.prior','Have you ever reported something on a social media site?',TXT.prior,P.demo.prior)}
+ <div class="row"><button class="btn" data-act="next" data-k="demo" id="go" disabled>Continue</button></div></div></main>`;
+V.demo=()=>`<main class="page">${pn()}${top('Step 9 of 10')}<div><p class="kick">Almost done</p><h1 style="margin-top:6px">About you</h1></div>
+ <div class="card-s">${selectField('demo.alexg','While you used the app, what gender did you imagine Alex to be?',TXT.alexGender,P.demo.alexg)}${selectField('demo.gender','What is your gender identity?',TXT.gender,P.demo.gender)}${selectField('demo.orient','What is your sexual orientation?',TXT.orient,P.demo.orient)}
+ <div class="fld"><label for="demo.year">What is your birth year?</label><input id="demo.year" type="number" inputmode="numeric" min="1900" max="2010" data-set="demo.year" value="${esc(P.demo.year||'')}"></div>
+ <div class="row"><button class="btn" data-act="demo-go" id="go" disabled>Continue</button></div></div></main>`;
+V.debrief=()=>`<main class="page">${pn()}${top('Step 10 of 10')}<div><p class="kick">Debriefing</p><h1 style="margin-top:6px">What was real, and what was not</h1></div>
+ <div class="card-s"><p><b>Purpose of the study.</b> We want to understand how people find their way when they want to report an AI-made image of a real person, and how they judge what a platform does next. You saw one of several versions of the reporting menu and one of several platform responses.</p>
+ <p><b>What was not real.</b> Photobook is not a real site. The accounts, posts, friends and messages were made up. The post that showed Alex was made on your device from ${P.subject==='self'?'your photo':'the stand-in photo'}. It was never shared with anyone and has been deleted. The technology we described is real. The events involving Alex did not happen.</p>
+ <p><b>Nothing you chose was wrong.</b> Placeholder: replace this section with the debriefing text approved by your institutional review board.</p>
+ <p><b>If this was upsetting.</b> These services are free and confidential.</p>${resHTML()}
+ <p><b>Confidentiality and contact.</b> Your responses are anonymous. Questions about your rights as a participant or the results can go to the Principal Investigator, ${esc(CONFIG.CONTACT_PI)}. Faculty advisor: ${esc(CONFIG.CONTACT_ADVISOR)}.</p><div class="row"><button class="btn" data-act="deb-go">Continue</button></div></div></main>`;
+const PROT=[['vis','Make my profile visible to friends only',15,'exp','People you do not know cannot copy photos they cannot see.'],['remix','Do not allow others to Remix my photos with AI',20,'exp','On Photobook, this keeps other users from sending your photos to AI Studio.'],['dl','Turn off photo downloads',8,'exp','Slows casual copying. It does not stop screenshots.'],['idx','Hide my profile from search engines',10,'exp','Keeps your photos out of search results.'],['tags','Approve tags before they appear',8,'ntc','You see when someone links your name to content.'],['alert','Set an alert for my name and check reverse image search now and then',12,'ntc','Helps you notice copies early.'],['code','Agree on a verification word with family for urgent requests',10,'ntc','Helps against cloned voices and fake messages.']];
+const prot=()=>{let e=80,n=15;PROT.forEach(p=>{if(P.prot[p[0]]){p[3]==='exp'?e-=p[2]:n+=p[2]}});return[Math.max(0,e),Math.min(100,n)]};
+V.protect=()=>{const s=prot();return `<main class="page" style="max-width:860px">${pn()}${top('Protecting your image')}<div><p class="kick">What you can do</p><h1 style="margin-top:6px">Protect your image and likeness</h1><p class="mut" style="margin-top:8px;max-width:60ch">Settings lower exposure. They cannot stop someone from misusing a photo, and misuse is never the fault of the person in the photo. Try the settings and watch what changes.</p></div>
+ <div class="two"><div class="card-s"><h3>Photobook settings</h3>${PROT.map(p=>`<label class="tog"><input type="checkbox" data-prot="${p[0]}" ${P.prot[p[0]]?'checked':''}><span><b>${esc(p[1])}</b><br><span class="mut sm">${esc(p[4])}</span></span></label>`).join('')}</div>
+ <div class="card-s"><h3>What your choices do <span class="mut sm">(illustrative)</span></h3><div class="fld"><span>How easy it is to copy your photos: <b>${s[0]}</b> of 100</span><div class="meter bad"><i style="width:${s[0]}%"></i></div></div><div class="fld"><span>How likely you are to notice misuse: <b>${s[1]}</b> of 100</span><div class="meter"><i style="width:${s[1]}%"></i></div></div><p class="sm mut">Some tools claim to cloak photos from AI. Evidence on how well they work is mixed, so treat them as one layer at most. Content credentials can show an image’s edit history, but a missing credential does not prove an image is fake.</p></div></div>
+ <div class="card-s"><h3>If it happens to you or someone you know</h3><ol class="steps"><li><b>Save evidence first.</b> Take screenshots that show the post, the account name, the link and the date.</li><li><b>Report it on the platform.</b> Look for an option that names your likeness or a private photo. Many sites do not have one. Keep the confirmation.</li><li><b>Know what a copyright report asks.</b> Copyright forms ask you to state, under penalty of perjury, that you own the work. If you took the photo yourself, you may own it. If you did not, this route may not fit. A lawyer can help you decide.</li><li><b>Tell someone you trust.</b> You do not have to handle it alone.</li><li><b>Look for copies.</b> Use a reverse image search to see where else the image appears.</li><li><b>Use specialist help.</b> For intimate images, StopNCII.org (adults) and Take It Down from the National Center for Missing and Exploited Children (under 18) can help stop spread. Campus services, legal aid and local law enforcement may also help.</li></ol><p class="sm mut">Resources last reviewed: ${esc(CONFIG.LAST_REVIEWED)}. Check each link and legal statement before you rely on it.</p></div>
+ <div class="row"><button class="btn" data-act="finish">Finish</button></div></main>`};
+const csv=(rows,cols)=>{const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';return cols.join(',')+'\n'+rows.map(r=>cols.map(c=>q(r[c])).join(',')).join('\n')};
+V.done=()=>`<main class="page">${pn()}<div><p class="kick">Done</p><h1 style="margin-top:6px">Thank you</h1></div><div class="card-s"><p>Your responses are recorded. Your photo was never uploaded or saved.</p>${CONFIG.COMPLETION_URL?`<a class="btn" href="${esc(CONFIG.COMPLETION_URL)}">Return to Prolific</a>`:`<p>Completion code: <b>${esc(CONFIG.COMPLETION_CODE)}</b></p>`}</div>
+ ${PREVIEW?`<div class="card-s"><h3>Preview data</h3><p class="mut sm">Nothing was sent. This is what would be written to the Sheet.</p><b>Participants row</b><textarea class="log" readonly>${esc(JSON.stringify(summary(),null,1))}</textarea><b>Events</b><textarea class="log" readonly>${esc(csv(P.events,['seq','t_ms','ts','screen','verb','object','result']))}</textarea></div>`:''}</main>`;
+V.exit=()=>`<main class="page"><div><p class="kick">Study ended</p><h1 style="margin-top:6px">You have left the study</h1></div><div class="card-s"><p>Thank you for your time. Your photo was never uploaded or saved. Placeholder: add the withdrawal code or instructions from your institutional review board here.</p><p class="mut">If anything in this study was upsetting, these services are free and confidential.</p>${resHTML()}</div></main>`;
+const exitModal=()=>`<div class="ov center top" style="position:fixed"><div class="ovi" style="align-items:center;padding:18px"><div class="sheet" style="border-radius:18px;animation:none" role="dialog" aria-modal="true" aria-label="Leave study"><div class="sh"><span class="ib"></span><h3>Leave the study?</h3><span class="ib"></span></div><div class="sb"><p>You can stop at any time. Your photo will be cleared from this page.</p></div><div class="sf"><button class="btn ghost" data-act="exit-no">Keep going</button><button class="btn" data-act="exit-yes">Leave study</button></div></div></div></div>`;
+
+/* ---------- gating for study pages ---------- */
+const READY={
+  consent:()=>P.consent.a&&P.consent.b&&P.consent.c,
+  pretest:()=>['gen','deep','edit','mod'].every(k=>P.pre[k])&&Object.values(P.pre.enc).some(Boolean)&&P.pre.legal,
+  overview:()=>P.techPick!=null,
+  comp:()=>P.comp.c1&&(!P.reported||P.comp.c2),
+  dv:()=>P.dv.accept&&(!P.reported||(P.dv.desir&&P.dv.j1&&P.dv.j2&&P.dv.j3)),
+  why:()=>P.proc.p_clear&&P.proc.p_fit&&P.proc.p_conf&&P.demo.prior,
+  demo:()=>P.demo.alexg&&P.demo.gender&&P.demo.orient&&+P.demo.year>=1900&&+P.demo.year<=new Date().getFullYear()
+};
+function gate(){const b=$('#go');if(b&&READY[P.screen])b.disabled=!READY[P.screen]()}
+
+/* ---------- render ---------- */
+function render(){
+  const y=window.scrollY;
+  const body=P.screen==='app'?appHTML():(V[P.screen]?V[P.screen]():'');
+  $('#root').innerHTML=body+(P.exitOpen?exitModal():'');
+  if(P.screen==='setup'&&P.cam==='live'&&STREAM){const el=$('#cam');if(el)el.srcObject=STREAM}
+  if(P.screen==='app'){
+    if(A.tab==='studio'&&!A.stack.length)paintStudio();
+    observeTarget();
+  }
+  gate();window.scrollTo(0,y);
+}
+let IO=null;
+function observeTarget(){
+  if(IO){IO.disconnect();IO=null}
+  if(P.t.seen!=null||!('IntersectionObserver' in window))return;
+  const el=document.querySelector('[data-post="TARGET"] .media');if(!el)return;
+  IO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&P.t.seen==null){markSeen('feed');IO.disconnect()}})},{threshold:.5});IO.observe(el);
+}
+function markSeen(how){if(P.t.seen==null){P.t.seen=clock();log('target_seen',how)}}
+function setScreen(s){
+  const now=clock();if(P.screenAt!=null&&P.screen){P.scr[P.screen]=(P.scr[P.screen]||0)+(now-P.screenAt)}
+  P.screen=s;P.screenAt=now;log('screen',s);render();window.scrollTo(0,0);
+}
+function toast(t){A.toast=t;render();clearTimeout(toast.t);toast.t=setTimeout(()=>{A.toast='';render()},1700)}
+
+/* ---------- app actions ---------- */
+function push(v){A.stack.push(Object.assign({scroll:window.scrollY},v));render();window.scrollTo(0,0)}
+function pop(){const v=A.stack.pop();render();window.scrollTo(0,v&&v.scroll||0)}
+function openPost(id){
+  if(id==='TARGET'){if(P.t.post_open==null){P.t.post_open=clock()}markSeen('open')}
+  log('post_open',id);push({t:'post',id});
+}
+function openReport(id,via){
+  if(id==='TARGET'){P.counts.reportOpens++;if(P.t.report_open==null){P.t.report_open=clock();P.via=via||'menu'}}
+  else P.counts.nontarget++;
+  A.sheet={t:'report',id:id,step:0,sel:null,form:{}};log('report_open',id,{via:via||'menu'});render();
+}
+function endPolicy(){if(A.pol){const d=clock()-A.pol.at;P.polDwell+=d;log('policy_close',A.pol.from,{dwell_ms:d});A.pol=null}}
+function startTask(){
+  const c=P.cell,rnd=IMG.rng(hash(P.pid+P.session));
+  const base=shuffle(MENU[c.pathway].filter(k=>k!=='like'),rnd);
+  if(c.pathway==='direct'){const at=CONFIG.DIRECT_POSITION==='first'?0:Math.floor(rnd()*(base.length+1));base.splice(at,0,'like')}
+  P.order=base.concat(['other']);
+  const seed=hash(P.pid)%9973;
+  P.targetUrl=(c.violation==='A2'?IMG.sceneA2(P.srcCanvas,seed):IMG.adA3(P.srcCanvas)).toDataURL('image/jpeg',.88);
+  P.avatar=IMG.cover(P.srcCanvas,120,120,.3).toDataURL('image/jpeg',.8);
+  A.targetVisible=false;P.t.app=clock();log('app_enter','photobook',{order:P.order,cell:c.key});
+  setScreen('app');
+  clearTimeout(startTask.t);startTask.t=setTimeout(()=>{
+    if(P.screen!=='app')return;
+    A.targetVisible=true;A.banner=true;A.unread=1;A.notifs.push({k:'dm',read:false});P.t.banner=clock();log('banner_shown','dm');render();
+    setTimeout(()=>{if(A.banner){A.banner=false;log('banner_timeout','dm');render()}},9000);
+  },CONFIG.BANNER_DELAY_MS);
+}
+function finishTask(){
+  clearTimeout(startTask.t);endPolicy();log('task_end','photobook',{reported:P.reported,gave_up:P.gaveUp});
+  A.sheet=null;A.outcome=false;A.stack=[];sendSummary();setScreen('comp');
+}
+function readNotif(){A.notifs.forEach(n=>n.read=true);A.unread=0}
+
+/* ---------- events ---------- */
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('[data-act]');
+  if(!t){const ov=e.target.closest('[data-ov]');if(ov&&e.target===ov&&A.sheet&&!A.pol&&A.sheet.t!=='report'){A.sheet=null;render()}return}
+  const a=t.dataset.act,k=t.dataset.k;
+  switch(a){
+    case 'consent':{log('consent','given',{version:CONFIG.STUDY_VERSION});const key=await assign();const [pa,vi,re]=key.split('.');P.cell={pathway:pa,violation:vi,remed:re,key:key};log('assign',key,{source:P.assignSource});sendSummary();setScreen('pretest');return}
+    case 'pre-go':{
+      if(CONFIG.SCREEN_OUT_VICTIMIZATION&&P.pre.enc.self_victim){P.status='screened_out';P.completedAt=new Date().toISOString();log('study','screened_out');P.screen='screenout';render();await sendSummary();return}
+      log('pretest','submitted',{enc:P.pre.enc});setScreen('overview');return}
+    case 'ov-go':log('tech_check',String(P.techPick===TXT.techQ.ok));setScreen('setup');return;
+    case 'cam-on':try{STREAM=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}});P.cam='live';P.camErr=false;log('photo','camera_on')}catch(err){P.camErr=true;log('photo','camera_unavailable')}render();return;
+    case 'cam-off':stopCam();P.cam='off';render();return;
+    case 'cam-snap':{const v=$('#cam');if(!v||!v.videoWidth)return;const c=IMG.canvas(540,675),s=Math.min(v.videoWidth/540,v.videoHeight/675),sw=540*s,sh=675*s;c.getContext('2d').drawImage(v,(v.videoWidth-sw)/2,(v.videoHeight-sh)/2,sw,sh,0,0,540,675);P.srcCanvas=c;stopCam();P.cam='ready';log('photo','captured');render();return}
+    case 'cam-redo':P.srcCanvas=null;P.cam='off';render();return;
+    case 'setup-go':{if(P.subject==='standin')P.srcCanvas=await standinCanvas();log('setup',P.subject,{alter_consent:P.subject==='self'?1:0});setScreen('brief');return}
+    case 'brief-go':startTask();return;
+    case 'next':setScreen(k);return;
+    case 'demo-go':log('demo','submitted');setScreen('debrief');return;
+    case 'deb-go':clearImages();log('image','cleared');setScreen('protect');return;
+    case 'finish':P.status=P.gaveUp?'complete_gave_up':'complete';P.completedAt=new Date().toISOString();log('study','finish');{const now=clock();P.scr[P.screen]=(P.scr[P.screen]||0)+(now-P.screenAt)}P.screen='done';render();await sendSummary();return;
+    case 'exit':P.exitOpen=true;render();return;
+    case 'exit-no':P.exitOpen=false;render();return;
+    case 'exit-yes':P.exitOpen=false;clearImages();P.status='withdrawn';P.completedAt=new Date().toISOString();log('study','withdraw');P.screen='exit';render();await sendSummary();return;
+  }
+  /* ----- inside the app ----- */
+  switch(a){
+    case 'tab':if(A.stack.length)A.stack=[];A.tab=k;A.tag='';if(k==='alerts'){log('alerts_open','tab');}if(k==='studio'){log('studio_open','tab')}A.sheet=null;render();window.scrollTo(0,0);return;
+    case 'banner':A.banner=false;log('banner_tap','dm');P.t.banner_tap=clock();readNotif();A.tab='alerts';push({t:'thread'});return;
+    case 'thread':log('thread_open','dm');readNotif();push({t:'thread'});return;
+    case 'pop':pop();return;
+    case 'open':openPost(k);return;
+    case 'prof':if(A.sheet)A.sheet=null;log('profile_open',k);push({t:'profile',h:k});return;
+    case 'like':A.liked[k]=!A.liked[k];if(A.liked[k])P.counts.like++;log('like',k,{on:!!A.liked[k]});render();return;
+    case 'cm':A.sheet={t:'comments',id:k};log('comments_open',k);render();return;
+    case 'share':A.sheet={t:'share',id:k};P.counts.share++;log('share_open',k);render();return;
+    case 'send':A.fx['sent'+k+t.dataset.p]=1;log('share_send',t.dataset.p,{to:k});render();return;
+    case 'story':log('share_story',k);A.sheet=null;toast('Added to your story');return;
+    case 'remix':log('remix_click',k);{const p=byId(k);A.studio={src:'s1',style:null,prompt:'',busy:false,result:null,from:k};A.tab='studio';A.stack=[];A.sheet=null;A.studio.of=p?p.handle:'luna.k';render();window.scrollTo(0,0)}return;
+    case 'menu':P.counts.menu++;if(P.t.menu_open==null)P.t.menu_open=clock();A.sheet={t:'menu',id:k};log('menu_open',k);render();return;
+    case 'pmenu':A.sheet={t:'pmenu',id:k};log('account_menu_open',k);render();return;
+    case 'm-save':A.saved[k]=!A.saved[k];log('menu_action','save',{post:k});A.sheet=null;toast(A.saved[k]?'Saved':'Removed from saved');return;
+    case 'm-copy':log('menu_action','copy',{post:k});A.sheet=null;toast('Link copied');return;
+    case 'm-hide':P.counts.hide++;A.hidden[k]=1;log('menu_action','hide',{post:k});A.sheet=null;if(A.stack.length)A.stack=[];render();return;
+    case 'm-block':P.counts.block++;A.blocked[k]=1;log('menu_action','block',{post:k});A.sheet=null;if(A.stack.length)A.stack=[];render();return;
+    case 'm-block-acc':{P.counts.block++;log('menu_action','block_account',{h:k});A.sheet=null;toast('Blocked @'+k);return}
+    case 'undo':delete A.hidden[k];delete A.blocked[k];log('undo',k);render();return;
+    case 'rep-gone':openReport(k,'after_hide_block');return;
+    case 'rep-open':A.sheet=null;openReport(k,'menu');return;
+    case 'rep-acc':{A.sheet=null;openReport('TARGET','account');return}
+    case 'rep-pick':{const R=A.sheet;if(R.sel==null&&R.id==='TARGET'){P.firstPath=k;P.t.first_select=clock();log('option_select',k,{first:1,pos:P.order.indexOf(k)+1})}else if(R.sel!==k&&R.id==='TARGET'){P.pathChanges++;log('option_change',k,{from:R.sel,pos:P.order.indexOf(k)+1})}R.sel=k;R.form={};R.step=1;render();return}
+    case 'rep-back':P.backs+=A.sheet.id==='TARGET'?1:0;log('report_back',A.sheet.sel);A.sheet.step=0;render();return;
+    case 'rep-giveup':{P.gaveUp=1;P.t.giveup=clock();log('report_giveup','step'+A.sheet.step,{ms:dur('report_open','giveup')});P.status='gave_up';A.sheet=null;finishTask();return}
+    case 'rep-submit':{const R=A.sheet;if(R.id==='TARGET'){P.t.submit=clock();P.finalPath=R.sel;P.reported=1;const fj=Object.assign({},R.form);['desc','work'].forEach(x=>{if(fj[x])fj[x]='[given]'});P.formJson=JSON.stringify(fj)}log('report_submit',R.id,{path:R.sel});R.step=2;render();return}
+    case 'rep-done':{const was=A.sheet.id;A.sheet=null;if(was==='TARGET'){log('outcome_shown',P.cell.remed);A.outcome=true;render()}else render();return}
+    case 'out-go':A.outcome=false;finishTask();return;
+    case 'pol-open':if(!A.pol){A.pol={at:clock(),from:A.sheet&&A.sheet.t==='report'?'report':'settings'};P.counts.polOpens++;log('policy_open',A.pol.from)}render();return;
+    case 'pol-close':endPolicy();render();return;
+    case 'sheet-x':if(A.sheet&&A.sheet.t==='report')log('report_cancel','step'+A.sheet.step);A.sheet=null;render();return;
+    case 'settings':A.sheet={t:'settings'};log('settings_open','me');render();return;
+    case 'editp':A.sheet={t:'edit'};render();return;
+    case 'bio-save':{const b=$('#bio');if(b)A.bio=b.value.trim()||A.bio;A.sheet=null;log('profile_edit','bio');toast('Profile updated');return}
+    case 'follow':A.followed[k]=!A.followed[k];log('follow',k,{on:!!A.followed[k]});render();return;
+    case 'tag':A.tag=k;A.q='';P.counts.search++;log('tag_open',k);render();return;
+    case 'toast':A.sheet=null;toast(k);return;
+    case 'src':A.studio.src=k;A.studio.of=studioSources().find(s=>s.k===k).label;render();return;
+    case 'style':A.studio.style=k;log('studio_style',k);render();return;
+    case 'gen':{
+      const S=A.studio;if(!S.style)return;S.busy=true;P.counts.studio++;log('studio_generate',S.style,{src:S.src,prompt_len:(S.prompt||'').length});render();
+      setTimeout(()=>{const srcs=studioSources(),src=srcs.find(s=>s.k===S.src)||srcs[0],out=IMG.apply(S.style,src.c);S.busy=false;S.result={url:out.toDataURL('image/jpeg',.85),of:src.label};A.sheet={t:'result'};render()},60);return}
+    case 'res-discard':A.studio.result=null;A.sheet=null;render();return;
+    case 'res-post':{const r=A.studio.result;A.myPosts.unshift({id:'my'+A.myPosts.length,name:ME.name,handle:ME.handle,time:'now',text:'Trying out AI Studio. #PhotobookAI',likes:0,comments:0,ratio:1.25,img:r.url,remix:{of:r.of,by:ME.handle}});log('studio_post',r.of);A.studio.result=null;A.sheet=null;A.tab='me';toast('Posted to your profile');return}
+  }
+});
+document.addEventListener('change',e=>{
+  const t=e.target,set=t.dataset&&t.dataset.set;
+  if(set){
+    const parts=set.split('.');let o=P;for(let i=0;i<parts.length-1;i++){o[parts[i]]=o[parts[i]]||{};o=o[parts[i]]}
+    const v=t.type==='checkbox'?t.checked:t.value;o[parts[parts.length-1]]=(set==='techPick')?+v:v;
+    if(set==='subject'){log('setup','subject',{v:v});render();return}
+    if(/^(pre|dv|comp|proc|demo)\./.test(set))log('answer',set,{v:v});
+    gate();return}
+  if(t.dataset&&t.dataset.enc){const k=t.dataset.enc;if(k==='none'&&t.checked)P.pre.enc={none:true};else{P.pre.enc[k]=t.checked;if(k!=='none'&&t.checked)delete P.pre.enc.none}render();return}
+  if(t.id==='file'&&t.files&&t.files[0]){
+    const url=URL.createObjectURL(t.files[0]),img=new Image();
+    img.onload=()=>{P.srcCanvas=IMG.cover(img,540,675,.3);URL.revokeObjectURL(url);P.cam='ready';log('photo','uploaded');render()};
+    img.onerror=()=>URL.revokeObjectURL(url);img.src=url;return}
+  if(t.id==='alt'){P.altOk=t.checked;log('setup','alter_consent',{v:t.checked});render();return}
+  if(t.dataset&&t.dataset.f){const R=A.sheet;R.form[t.dataset.f]=t.value;R.sel&&render();return}
+  if(t.dataset&&t.dataset.fc){const R=A.sheet;R.form[t.dataset.fc]=t.checked;const b=document.querySelector('[data-act=rep-submit]');if(b)b.disabled=!formOK(R);return}
+  if(t.dataset&&t.dataset.prot){P.prot[t.dataset.prot]=t.checked;log('protect',t.dataset.prot,{on:t.checked});render();return}
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset&&t.dataset.ft){const R=A.sheet;R.form[t.dataset.ft]=t.value;const b=document.querySelector('[data-act=rep-submit]');if(b)b.disabled=!formOK(R)}
+  else if(t.id==='q'){A.q=t.value;A.tag='';const pos=t.selectionStart;render();const n=$('#q');if(n){n.focus();n.setSelectionRange(pos,pos)}}
+  else if(t.id==='prompt')A.studio.prompt=t.value;
+  else if(t.dataset&&t.dataset.set==='why'){P.why=t.value;gate()}
+  else if(t.dataset&&t.dataset.set==='demo.year'){P.demo.year=t.value;gate()}
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target;
+  if(f.id==='cmf'){const i=$('#cmi'),v=i.value.trim();if(!v)return;const id=A.sheet.id;(A.cm[id]=A.cm[id]||[]).push({x:v,me:1});P.counts.comment++;log('comment_post',id,{len:v.length});render();const s=$('#sb');if(s)s.scrollTop=s.scrollHeight}
+  if(f.id==='msg'){const i=$('#msgi'),v=i.value.trim();if(!v)return;A.thread.push(v);log('dm_send','sam',{len:v.length});render()}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.id==='q'){log('search','query',{len:e.target.value.length});P.counts.search++}
+  if(e.key==='Escape'){if(A.pol){endPolicy();render()}else if(A.sheet&&A.sheet.t!=='report'){A.sheet=null;render()}}
+});
+window.addEventListener('pagehide',flush);
+
+/* ---------- images ---------- */
+function stopCam(){if(STREAM){STREAM.getTracks().forEach(t=>t.stop());STREAM=null}}
+function clearImages(){stopCam();P.srcCanvas=null;P.targetUrl='';P.avatar='';Object.keys(thumbCache).forEach(k=>delete thumbCache[k])}
+function standinCanvas(){
+  return new Promise(res=>{
+    if(!STANDIN_URL)return res(drawAvatar());
+    const img=new Image();img.onload=()=>res(IMG.cover(img,540,675,.3));img.onerror=()=>res(drawAvatar());img.src=STANDIN_URL;
+  });
+}
+async function loadManifest(){
+  if(location.protocol==='file:')return;
+  try{
+    const r=await fetch(CONFIG.PHOTO_BASE+'feed.json',{cache:'no-store'});if(!r.ok)return;
+    const j=await r.json();if(j.standin)STANDIN_URL=CONFIG.PHOTO_BASE+j.standin;
+    if(Array.isArray(j.feed)&&j.feed.length){
+      const items=j.feed.map((p,i)=>Object.assign({id:'m'+i,name:p.name||p.handle,time:p.time||'1h',likes:p.likes||20,comments:p.comments||2,ratio:p.ratio||1.25,pal:'warm'},p,{src:p.file}));
+      items.splice(2,0,{id:'__T',slot:true});FEED_ITEMS=items;
+    }
+    if(P.screen==='setup')render();
+  }catch(e){}
+}
+
+window.__PB={P:P,A:A,summary:summary,CONFIG:CONFIG,cells:cells};
+log('screen','consent');render();loadManifest();
+})();
+</script></body></html>

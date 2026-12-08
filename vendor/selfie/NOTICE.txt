@@ -1,0 +1,2 @@
+MediaPipe Selfie Segmentation (npm package @mediapipe/selfie_segmentation), Google LLC, Apache License 2.0.
+Runs entirely in the participant's browser. No image is sent anywhere. Verify the license text for the version you ship.

@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#222;display:flex;flex-wrap:wrap;gap:8px;padding:8px">
+<script src="../src/stimulus.js"></script>
+<script>
+const img=new Image();img.onload=()=>{
+ const out=[['orig',IMG.cover(img,540,675)],['glow',IMG.glow(img)],['A2',IMG.sceneA2(img,7)],['A3',IMG.adA3(img)],['oil',IMG.oil(img)],['sketch',IMG.sketch(img)],['cinema',IMG.cinematic(img)],['fantasy',IMG.fantasy(img)]];
+ out.forEach(([n,c])=>{c.style.width='270px';document.body.appendChild(c)});
+ window.done=true};
+img.src='face_test.jpg';
+</script>
